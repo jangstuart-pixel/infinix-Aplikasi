@@ -4,7 +4,7 @@
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:label="DREAM Primbon"
+        android:label="Primbon Bah Neo"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.NoTitleBar">
 
