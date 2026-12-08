@@ -5,362 +5,598 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>DREAM — Pemecah Hitungan Primbon Jawa</title>
 <style>
-  :root {
-    --bg: #0b0d10;
-    --surface: #13171d;
-    --surface-2: #1a2029;
-    --gold: #d4af37;
-    --gold-soft: rgba(212, 175, 55, 0.14);
-    --gold-border: rgba(212, 175, 55, 0.35);
-    --emerald: #2ecc71;
-    --crimson: #e74c3c;
-    --amber: #f39c12;
-    --text: #eef1f5;
-    --muted: #98a2b3;
-    --radius: 14px;
+  * {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+  html, body {
+    background-color: #090b0e;
+    color: #eef1f6;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.55;
-    padding-bottom: 84px;
+    overflow-x: hidden;
   }
+  body {
+    padding-bottom: 86px;
+  }
+
+  /* HEADER MODERN */
   header {
-    background: linear-gradient(180deg, #161b22 0%, #0b0d10 100%);
-    border-bottom: 1px solid var(--gold-border);
-    padding: 18px 16px 14px;
+    background: #0d1117;
+    background: -webkit-linear-gradient(top, #141923 0%, #090b0e 100%);
+    background: linear-gradient(180deg, #141923 0%, #090b0e 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 14px 16px;
     position: sticky;
     top: 0;
     z-index: 50;
   }
-  .brand {
+  .brand-row {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
     justify-content: space-between;
+    max-width: 720px;
+    margin: 0 auto;
   }
-  .brand h1 {
-    font-size: 1.25rem;
-    letter-spacing: 2px;
-    color: var(--gold);
+  .brand-left {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .logo-emblem {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: #f0c94d;
+    font-size: 1.15rem;
     font-weight: 800;
   }
-  .brand span {
-    font-size: 0.72rem;
-    color: var(--muted);
+  .brand-title h1 {
+    font-size: 1.18rem;
+    letter-spacing: 2.2px;
+    color: #f0c94d;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .brand-title span {
+    font-size: 0.7rem;
+    color: #8f9bb0;
     display: block;
-    letter-spacing: 0.5px;
+    margin-top: 2px;
   }
   .badge-kitab {
-    font-size: 0.68rem;
-    padding: 4px 9px;
+    font-size: 0.66rem;
+    padding: 5px 10px;
     border-radius: 20px;
-    background: var(--gold-soft);
-    border: 1px solid var(--gold-border);
-    color: var(--gold);
-    font-weight: 600;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #f0c94d;
+    font-weight: 700;
+    letter-spacing: 0.3px;
   }
+
+  /* CONTAINER & KARTU */
   .container {
     max-width: 720px;
     margin: 0 auto;
     padding: 14px;
   }
   .card {
-    background: var(--surface);
-    border: 1px solid #232a35;
-    border-radius: var(--radius);
+    background-color: #11161f;
+    border: 1px solid #1f2736;
+    border-radius: 16px;
     padding: 16px;
     margin-bottom: 14px;
+    -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
   }
-  .card-gold {
-    border-color: var(--gold-border);
-    background: linear-gradient(145deg, #151921 0%, #101318 100%);
+  .card-hero {
+    background: #141a24;
+    background: -webkit-linear-gradient(145deg, #171e2b 0%, #0f131b 100%);
+    background: linear-gradient(145deg, #171e2b 0%, #0f131b 100%);
+    border: 1px solid rgba(212, 175, 55, 0.38);
   }
   .card-title {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    color: var(--gold);
+    color: #f0c94d;
     margin-bottom: 10px;
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
-    gap: 8px;
   }
+  .card-title svg {
+    margin-right: 8px;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+  }
+
+  /* FORM & INPUT */
   label {
     display: block;
-    font-size: 0.8rem;
-    color: var(--muted);
+    font-size: 0.78rem;
+    color: #96a2b6;
     margin-bottom: 5px;
-    margin-top: 10px;
+    margin-top: 11px;
+    font-weight: 600;
   }
-  input, select, textarea {
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  input[type="datetime-local"],
+  select {
     width: 100%;
     padding: 11px 12px;
-    border-radius: 10px;
-    border: 1px solid #2c3543;
-    background: var(--surface-2);
-    color: var(--text);
+    border-radius: 11px;
+    border: 1px solid #283244;
+    background-color: #18202c;
+    color: #eef1f6;
     font-size: 0.92rem;
     outline: none;
     font-family: inherit;
+    -webkit-transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-  .row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  input:focus, select:focus {
+    border-color: #d4af37;
+    background-color: #1b2432;
   }
+
+  /* FLEX ROW UNTUK PENGGANTI GRID (KOMPATIBEL KITKAT) */
+  .flex-row {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+  .col-2 {
+    width: 50%;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .col-3 {
+    width: 33.3333%;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .col-4 {
+    width: 25%;
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  /* TOMBOL */
   button.btn-primary {
     width: 100%;
     margin-top: 14px;
-    padding: 12px;
+    padding: 12px 14px;
     border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #d4af37, #b38b22);
-    color: #0b0d10;
+    border-radius: 11px;
+    background: #d4af37;
+    background: -webkit-linear-gradient(135deg, #ecc95b 0%, #c49825 100%);
+    background: linear-gradient(135deg, #ecc95b 0%, #c49825 100%);
+    color: #090b0e;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     cursor: pointer;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
+    -webkit-box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+  }
+  button.btn-primary:active {
+    opacity: 0.88;
   }
   button.btn-secondary {
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--gold-border);
-    background: var(--gold-soft);
-    color: var(--gold);
-    font-size: 0.8rem;
-    font-weight: 600;
+    width: 100%;
+    padding: 11px 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    background-color: rgba(212, 175, 55, 0.12);
+    color: #f0c94d;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
   }
   button.btn-danger {
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(231, 76, 60, 0.4);
-    background: rgba(231, 76, 60, 0.14);
-    color: var(--crimson);
-    font-size: 0.8rem;
-    font-weight: 600;
+    width: 100%;
+    padding: 11px 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(231, 76, 60, 0.42);
+    background-color: rgba(231, 76, 60, 0.14);
+    color: #ff6b5b;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
   }
-  .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0;
-  }
-  .stat-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin: 12px 0;
-  }
-  .stat-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin: 12px 0;
+
+  /* STAT BOX */
+  .stat-wrap {
+    margin-top: 12px;
+    margin-bottom: 10px;
   }
   .stat-box {
-    background: var(--surface-2);
-    border: 1px solid #262e3a;
-    border-radius: 10px;
+    background-color: #161d28;
+    border: 1px solid #242e40;
+    border-radius: 12px;
     padding: 10px 6px;
     text-align: center;
+    margin-bottom: 6px;
   }
-  .stat-box .lbl { font-size: 0.68rem; color: var(--muted); }
-  .stat-box .val { font-size: 1rem; font-weight: 800; color: var(--gold); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat-box .lbl {
+    font-size: 0.67rem;
+    color: #8f9bb0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .stat-box .val {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #f0c94d;
+    margin-top: 3px;
+  }
+
+  /* KOTAK RUMUS & BADGE */
   .formula-box {
-    background: #0d1015;
-    border-left: 3px solid var(--gold);
+    background-color: #0c1017;
+    border-left: 3px solid #d4af37;
     padding: 10px 12px;
-    border-radius: 0 8px 8px 0;
-    font-size: 0.83rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.82rem;
     margin-top: 8px;
-    color: #d6dce5;
+    color: #d2dae6;
   }
-  .formula-box strong { color: var(--gold); }
+  .formula-box strong {
+    color: #f0c94d;
+  }
   .tag {
     display: inline-block;
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 4px 9px;
+    border-radius: 7px;
     font-size: 0.72rem;
     font-weight: 700;
     margin-bottom: 6px;
   }
-  .tag-good { background: rgba(46, 204, 113, 0.16); color: var(--emerald); border: 1px solid rgba(46, 204, 113, 0.35); }
-  .tag-warn { background: rgba(243, 156, 18, 0.16); color: var(--amber); border: 1px solid rgba(243, 156, 18, 0.35); }
-  .tag-bad  { background: rgba(231, 76, 60, 0.16); color: var(--crimson); border: 1px solid rgba(231, 76, 60, 0.35); }
+  .tag-good {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #3ee082;
+    border: 1px solid rgba(46, 204, 113, 0.35);
+  }
+  .tag-warn {
+    background-color: rgba(243, 156, 18, 0.15);
+    color: #ffb338;
+    border: 1px solid rgba(243, 156, 18, 0.35);
+  }
+  .tag-bad {
+    background-color: rgba(231, 76, 60, 0.15);
+    color: #ff6b5b;
+    border: 1px solid rgba(231, 76, 60, 0.35);
+  }
   .method-item {
-    border-top: 1px solid #232a35;
+    border-top: 1px solid #1e2634;
     padding-top: 12px;
     margin-top: 12px;
   }
-  .method-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
-  .bar-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 7px;
-    font-size: 0.8rem;
+  .method-item:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
   }
-  .bar-age { width: 62px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* PROGRESS BAR */
+  .bar-row {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 0.79rem;
+  }
+  .bar-age {
+    width: 66px;
+    color: #8f9bb0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+  }
   .bar-track {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
     flex: 1;
-    height: 12px;
-    background: #1f2630;
+    height: 11px;
+    background-color: #1c2432;
     border-radius: 6px;
     overflow: hidden;
+    margin-left: 6px;
+    margin-right: 6px;
   }
   .bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #b38b22, #f1c40f);
+    background: #d4af37;
+    background: -webkit-linear-gradient(left, #b38b22, #f5d15b);
+    background: linear-gradient(90deg, #b38b22, #f5d15b);
     border-radius: 6px;
-    transition: width 0.3s ease;
   }
-  .bar-val { width: 34px; text-align: right; font-weight: 700; color: var(--gold); }
+  .bar-val {
+    width: 38px;
+    text-align: right;
+    font-weight: 700;
+    color: #f0c94d;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+  }
+
+  /* TABEL KITAB */
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     margin-top: 8px;
   }
   th, td {
-    border: 1px solid #262e3b;
+    border: 1px solid #222b3b;
     padding: 6px 7px;
     text-align: left;
   }
-  th { background: #1a2029; color: var(--gold); }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+  th {
+    background-color: #18202d;
+    color: #f0c94d;
+  }
+
+  /* CHIPS PROFIL */
+  .saved-chips {
+    margin-top: 10px;
+  }
+  .chip {
+    display: inline-block;
+    background-color: #18202d;
+    border: 1px solid #2b364a;
+    color: #eef1f6;
+    padding: 5px 10px;
+    border-radius: 18px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .chip span {
+    color: #ff6b5b;
+    margin-left: 6px;
+    font-weight: bold;
+  }
+
+  /* KARTU AKSARA HANACARAKA */
+  .aksara-grid {
+    margin: 10px 0 4px 0;
+  }
+  .aksara-pill {
+    display: inline-block;
+    vertical-align: top;
+    background-color: #161d28;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 11px;
+    padding: 7px 9px;
+    text-align: center;
+    min-width: 74px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .aksara-pill .jw {
+    font-size: 1.35rem;
+    color: #f0c94d;
+    line-height: 1.25;
+  }
+  .aksara-pill .syl {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #eef1f6;
+  }
+  .aksara-pill .num {
+    font-size: 0.66rem;
+    color: #8f9bb0;
+    margin-top: 2px;
+  }
+
+  .toggle-row {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #d2dae6;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+  }
+
+  .log-item {
+    background-color: #161d28;
+    border: 1px solid #232d3f;
+    border-radius: 11px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.79rem;
+  }
+  .log-item .top {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    color: #f0c94d;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  /* TAB PANEL & TRANSISI */
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+    -webkit-animation: fadeIn 0.22s ease;
+    animation: fadeIn 0.22s ease;
+  }
+  @-webkit-keyframes fadeIn {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  /* BOTTOM NAVIGATION MODERN */
   nav.bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: #10141a;
-    border-top: 1px solid var(--gold-border);
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    background-color: #0e1218;
+    border-top: 1px solid rgba(212, 175, 55, 0.28);
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
     z-index: 60;
-    padding: 6px 1px;
+    padding: 6px 2px 7px 2px;
+    -webkit-box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
   }
   nav.bottom-nav button {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
     background: none;
     border: none;
-    color: var(--muted);
-    font-size: 0.58rem;
+    color: #7e8a9e;
+    font-size: 0.6rem;
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
     flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
-    gap: 2px;
     padding: 4px 1px;
     cursor: pointer;
+    border-radius: 10px;
   }
   nav.bottom-nav button.active {
-    color: var(--gold);
+    color: #f0c94d;
     font-weight: 700;
+    background-color: rgba(212, 175, 55, 0.1);
   }
-  nav.bottom-nav button .ico { font-size: 1.02rem; }
-  .saved-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .chip {
-    background: var(--surface-2);
-    border: 1px solid #2f3947;
-    color: var(--text);
-    padding: 5px 10px;
-    border-radius: 16px;
-    font-size: 0.76rem;
-    cursor: pointer;
-  }
-  .chip span { color: var(--crimson); margin-left: 6px; font-weight: bold; }
-  .aksara-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 10px 0;
-  }
-  .aksara-pill {
-    background: var(--surface-2);
-    border: 1px solid var(--gold-border);
-    border-radius: 10px;
-    padding: 6px 9px;
-    text-align: center;
-    min-width: 72px;
-  }
-  .aksara-pill .jw {
-    font-size: 1.35rem;
-    color: var(--gold);
-    line-height: 1.2;
-  }
-  .aksara-pill .syl {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .aksara-pill .num {
-    font-size: 0.67rem;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    font-size: 0.82rem;
-    color: var(--text);
-  }
-  .toggle-row input[type="checkbox"] {
-    width: auto;
-    accent-color: var(--gold);
-  }
-  .log-item {
-    background: var(--surface-2);
-    border: 1px solid #262e3a;
-    border-radius: 10px;
-    padding: 9px 11px;
-    margin-bottom: 7px;
-    font-size: 0.8rem;
-  }
-  .log-item .top {
-    display: flex;
-    justify-content: space-between;
-    color: var(--gold);
-    font-weight: 700;
+  nav.bottom-nav button svg {
+    width: 18px;
+    height: 18px;
     margin-bottom: 3px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* TOAST NOTIFICATION */
+  #toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background-color: #1c2432;
+    border: 1px solid #d4af37;
+    color: #f0c94d;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    z-index: 100;
+    display: none;
+    -webkit-box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    white-space: nowrap;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div>
-      <h1>DREAM</h1>
-      <span>Pemecah Hitungan Primbon Jawa</span>
+  <div class="brand-row">
+    <div class="brand-left">
+      <div class="logo-emblem">&#4324;</div>
+      <div class="brand-title">
+        <h1>DREAM</h1>
+        <span>Pemecah Hitungan Primbon Jawa</span>
+      </div>
     </div>
     <div class="badge-kitab">Adammakna &bull; Centhini</div>
   </div>
 </header>
 
+<div id="toast"></div>
+
 <div class="container">
 
   <!-- TAB 1: WETON & WATAK -->
   <section id="tab-weton" class="tab-panel active">
-    <div class="card card-gold">
-      <div class="card-title">&#9788; Kalkulator Weton, Neptu &amp; Wuku</div>
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        Kalkulator Weton, Neptu &amp; Wuku
+      </div>
       <label>Nama Lengkap</label>
       <input type="text" id="w-nama" placeholder="Masukkan nama..." value="Neo Amir">
       <label>Tanggal Lahir (Masehi)</label>
       <input type="date" id="w-tgl" value="1997-01-06">
-      <div style="display:flex; gap:8px; margin-top:12px;">
-        <button class="btn-primary" style="margin-top:0; flex:2;" onclick="prosesWeton()">Hitung &amp; Pecahkan</button>
-        <button class="btn-secondary" style="flex:1;" onclick="simpanProfil()">+ Simpan</button>
+      <div class="flex-row" style="margin-top:12px;">
+        <div style="width:66%; padding-left:4px; padding-right:4px;">
+          <button class="btn-primary" style="margin-top:0;" onclick="prosesWeton()">Hitung &amp; Pecahkan</button>
+        </div>
+        <div style="width:34%; padding-left:4px; padding-right:4px;">
+          <button class="btn-secondary" style="height:100%;" onclick="simpanProfil()">+ Simpan</button>
+        </div>
       </div>
       <div id="saved-list" class="saved-chips"></div>
     </div>
@@ -369,13 +605,16 @@
 
   <!-- TAB 2: HITUNGAN NAMA HANACARAKA -->
   <section id="tab-nama" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#2949; Pemecah Arti Nama Hanacaraka (5 Sumber)</div>
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Pemecah Arti Nama Hanacaraka (5 Sumber)
+      </div>
       <label>Nama Utama yang Dihitung</label>
       <input type="text" id="h-nama" placeholder="Contoh: Neo Amir" value="Neo Amir">
-      <label>Nama Pembanding / Nama Alternatif (Opsional)</label>
+      <label>Nama Pembanding / Alternatif (Opsional)</label>
       <input type="text" id="h-nama2" placeholder="Isi jika ingin membandingkan 2 nama...">
-      <label>Tanggal Lahir (Untuk Cek Keselarasan Nama &amp; Weton)</label>
+      <label>Tanggal Lahir (Cek Keselarasan Nama &amp; Weton)</label>
       <input type="date" id="h-tgl" value="1997-01-06">
       <label class="toggle-row">
         <input type="checkbox" id="h-sigeg" checked>
@@ -388,16 +627,19 @@
 
   <!-- TAB 3: HITUNGAN JODOH -->
   <section id="tab-jodoh" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#9829; Pemecah Hitungan Jodoh (4 Kitab)</div>
-      <div class="row-2">
-        <div>
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Pemecah Hitungan Jodoh (4 Kitab)
+      </div>
+      <div class="flex-row">
+        <div class="col-2">
           <label>Nama Pihak 1</label>
           <input type="text" id="j-nama1" value="Pihak Pertama">
           <label>Tgl Lahir Pihak 1</label>
           <input type="date" id="j-tgl1" value="1997-01-06">
         </div>
-        <div>
+        <div class="col-2">
           <label>Nama Pihak 2</label>
           <input type="text" id="j-nama2" value="Pasangan">
           <label>Tgl Lahir Pihak 2</label>
@@ -411,8 +653,11 @@
 
   <!-- TAB 4: PERUNTUNGAN & PAL SRIGATI -->
   <section id="tab-rezeki" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#9733; Hitungan Peruntungan &amp; Pal Srigati</div>
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Hitungan Peruntungan &amp; Pal Srigati
+      </div>
       <label>Tanggal Lahir</label>
       <input type="date" id="r-tgl" value="1997-01-06">
       <label>Usia Saat Ini (Tahun)</label>
@@ -424,8 +669,11 @@
 
   <!-- TAB 5: HARI NAAS & HARI BAIK -->
   <section id="tab-naas" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#9888; Hari Naas, Pantangan &amp; Cek Hari Baik</div>
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Hari Naas, Pantangan &amp; Cek Hari Baik
+      </div>
       <label>Tanggal Lahir Pemilik Weton</label>
       <input type="date" id="n-tgl" value="1997-01-06">
       <label>Cek Tanggal Rencana (Hajatan / Perjalanan / Usaha)</label>
@@ -437,17 +685,20 @@
 
   <!-- TAB 6: TIRAKAT NOFAP, KUAT DOA & SABDO DADI -->
   <section id="tab-tirakat" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#9889; Timer Laku Brahmacari (NoFap &amp; Sabdo Dadi)</div>
-      <p style="font-size:0.82rem; color:var(--muted);">
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Timer Laku Brahmacari (NoFap &amp; Sabdo Dadi)
+      </div>
+      <p style="font-size:0.81rem; color:#96a2b6;">
         Pantau durasi penjagaan energi vital (<em>Semen Retention / NoFap</em>) untuk memadatkan wadah batin, memperkuat doa, dan mengasah <em>Sabdo Dadi</em>.
       </p>
 
-      <div class="stat-grid-4">
-        <div class="stat-box"><div class="lbl">HARI</div><div class="val" id="nf-days">0</div></div>
-        <div class="stat-box"><div class="lbl">JAM</div><div class="val" id="nf-hours">00</div></div>
-        <div class="stat-box"><div class="lbl">MENIT</div><div class="val" id="nf-mins">00</div></div>
-        <div class="stat-box"><div class="lbl">DETIK</div><div class="val" id="nf-secs">00</div></div>
+      <div class="flex-row stat-wrap">
+        <div class="col-4"><div class="stat-box"><div class="lbl">HARI</div><div class="val" id="nf-days">0</div></div></div>
+        <div class="col-4"><div class="stat-box"><div class="lbl">JAM</div><div class="val" id="nf-hours">00</div></div></div>
+        <div class="col-4"><div class="stat-box"><div class="lbl">MENIT</div><div class="val" id="nf-mins">00</div></div></div>
+        <div class="col-4"><div class="stat-box"><div class="lbl">DETIK</div><div class="val" id="nf-secs">00</div></div></div>
       </div>
 
       <div id="nf-level-badge" style="margin-bottom:8px;"></div>
@@ -457,27 +708,38 @@
         <div class="bar-val" id="nf-prog-pct">0%</div>
       </div>
 
-      <div class="stat-grid">
-        <div class="stat-box"><div class="lbl">Rekor Terlama</div><div class="val" id="nf-best">0 Hr</div></div>
-        <div class="stat-box"><div class="lbl">Total Check-In</div><div class="val" id="nf-total-ci">0x</div></div>
-        <div class="stat-box"><div class="lbl">Daya Batin</div><div class="val" id="nf-power">10%</div></div>
+      <div class="flex-row stat-wrap">
+        <div class="col-3"><div class="stat-box"><div class="lbl">Rekor Terlama</div><div class="val" id="nf-best">0 Hr</div></div></div>
+        <div class="col-3"><div class="stat-box"><div class="lbl">Check-In</div><div class="val" id="nf-total-ci">0x</div></div></div>
+        <div class="col-3"><div class="stat-box"><div class="lbl">Daya Batin</div><div class="val" id="nf-power">10%</div></div></div>
       </div>
 
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn-primary" style="margin-top:0; flex:2;" onclick="mulaiNofap()">Mulai Sekarang</button>
-        <button class="btn-danger" style="flex:1;" onclick="resetNofap()">Reset Ulang</button>
+      <div class="flex-row" style="margin-top:8px;">
+        <div style="width:65%; padding-left:4px; padding-right:4px;">
+          <button class="btn-primary" style="margin-top:0;" onclick="mulaiNofap()">Mulai Sekarang</button>
+        </div>
+        <div style="width:35%; padding-left:4px; padding-right:4px;">
+          <button class="btn-danger" style="height:100%;" onclick="resetNofap()">Reset Ulang</button>
+        </div>
       </div>
 
-      <label>Atur Waktu Mulai Manual (Jika sudah mulai sebelumnya)</label>
-      <div style="display:flex; gap:8px;">
-        <input type="datetime-local" id="nf-manual-start" style="flex:2;">
-        <button class="btn-secondary" style="flex:1;" onclick="aturManualNofap()">Simpan Waktu</button>
+      <label>Atur Tanggal &amp; Jam Mulai Manual (Jika sudah mulai sebelumnya)</label>
+      <div class="flex-row">
+        <div class="col-2">
+          <input type="date" id="nf-manual-date">
+        </div>
+        <div class="col-2">
+          <button class="btn-secondary" style="height:100%;" onclick="aturManualNofap()">Simpan Tanggal Mulai</button>
+        </div>
       </div>
     </div>
 
     <!-- CHECK-IN HARIAN -->
     <div class="card">
-      <div class="card-title">&#10004; Check-In Harian &amp; Jurnal Wadah Batin</div>
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Check-In Harian &amp; Jurnal Wadah Batin
+      </div>
       <div id="nf-ci-status"></div>
       <label>Kondisi Energi &amp; Rasa Hari Ini</label>
       <select id="nf-mood">
@@ -499,12 +761,15 @@
 
     <!-- ILMU ESOTERIS: SEMEN RETENTION, KUAT DOA & SABDO DADI -->
     <div class="card">
-      <div class="card-title">&#128302; Rahasia Laku Brahmacari: Kuat Doa &amp; Sabdo Dadi</div>
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Rahasia Laku Brahmacari: Kuat Doa &amp; Sabdo Dadi
+      </div>
 
       <div class="method-item">
         <span class="tag tag-good">1. Mengapa Semen Retention / NoFap Menguatkan Doa?</span>
-        <p style="font-size:0.84rem;">
-          Dalam khazanah spiritual Jawa (<em>Laku Brahmacari</em> / <em>Ngempet Syahwat</em>), sari pati energi reproduksi adalah inti <strong>Daya Prana</strong> (energi hidup) terkuat dalam raga manusia. Ketika energi ini tidak dihamburkan keluar melalui syahwat sesaat, ia terserap naik menjadi bahan bakar kesadaran batin:
+        <p style="font-size:0.83rem;">
+          Dalam khazanah spiritual Jawa (<em>Laku Brahmacari</em> / <em>Ngempet Syahwat</em>), sari pati energi reproduksi adalah inti <strong>Daya Prana</strong> (energi hidup) terkuat dalam raga manusia. Ketika energi ini tidak dihamburkan keluar, ia terserap naik menjadi bahan bakar kesadaran batin:
         </p>
         <div class="formula-box">
           &bull; <strong>Memadatkan Wadah Batin:</strong> Ibarat bendungan yang ditahan, tekanan energi spiritual di dalam diri menguat sehingga batin tidak mudah goyah.<br>
@@ -515,7 +780,7 @@
 
       <div class="method-item">
         <span class="tag tag-warn">2. Hubungan dengan Sabdo Dadi (Ucapan Bertuah)</span>
-        <p style="font-size:0.84rem;">
+        <p style="font-size:0.83rem;">
           <strong>Sabdo Dadi</strong> adalah keadaan ketika keselarasan antara <em>Cipta</em> (pikiran), <em>Rasa</em> (batin), dan <em>Karsa</em> (ucapan) mencapai titik jenuh energi, sehingga apa yang terucap mudah terwujud menjadi kenyataan.
         </p>
         <div class="formula-box">
@@ -538,7 +803,7 @@
 
       <div class="method-item">
         <span class="tag tag-bad">4. Cara Transmutasi Energi Saat Dorongan Muncul</span>
-        <p style="font-size:0.83rem;">
+        <p style="font-size:0.82rem;">
           1. <strong>Tarik Napas Dalam &amp; Tahan di Pusar:</strong> Tarik napas perlahan lewat hidung, tahan 6 detik di bawah pusar sambil memusatkan niat menarik energi naik ke kepala/hati, lalu hembuskan perlahan.<br>
           2. <strong>Basuh Air Dingin:</strong> Segera cuci muka, tengkuk, atau mandi air dingin untuk menurunkan panas syahwat.<br>
           3. <strong>Alihkan ke Wirid / Doa / Gerak Fisik:</strong> Segera ubah arah energi menjadi bacaan doa, olahraga ringan, atau pekerjaan yang membutuhkan fokus penuh.
@@ -549,9 +814,12 @@
 
   <!-- TAB 7: KITAB & RUMUS LENGKAP -->
   <section id="tab-kitab" class="tab-panel">
-    <div class="card card-gold">
-      <div class="card-title">&#128214; Sumber Kitab &amp; Rumus Baku Primbon</div>
-      <p style="font-size:0.84rem; color:var(--muted);">
+    <div class="card card-hero">
+      <div class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c94d" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Sumber Kitab &amp; Rumus Baku Primbon
+      </div>
+      <p style="font-size:0.83rem; color:#96a2b6;">
         Seluruh algoritma dalam aplikasi <strong>DREAM</strong> disusun berdasarkan pakem perhitungan klasik Jawa:
       </p>
 
@@ -571,37 +839,37 @@
 
       <div class="method-item">
         <span class="tag tag-good">2. Tabel 20 Aksara Hanacaraka (Multi-Sumber)</span>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
-          Suku kata berawalan vokal murni (<em>A, I, U, E, O</em>) memakai aksara <strong>Ha (ꦲ)</strong>. Nilai <em>Sandhangan Swara</em>: a=0, i=1, u=2, e=3, o=4.
+        <p style="font-size:0.81rem; color:#96a2b6; margin-bottom:6px;">
+          Suku kata berawalan vokal murni (<em>A, I, U, E, O</em>) memakai aksara <strong>Ha (&#4324;)</strong>. Nilai <em>Sandhangan Swara</em>: a=0, i=1, u=2, e=3, o=4.
         </p>
         <table>
           <tr><th>No</th><th>Aksara</th><th>Latin</th><th>Carakan</th><th>Centhini</th><th>Lajur 5</th></tr>
-          <tr><td>1</td><td>ꦲ</td><td>Ha (A/I/U/E/O)</td><td>1</td><td>10</td><td>1</td></tr>
-          <tr><td>2</td><td>ꦤ</td><td>Na</td><td>2</td><td>2</td><td>2</td></tr>
-          <tr><td>3</td><td>ꦕ</td><td>Ca</td><td>3</td><td>3</td><td>3</td></tr>
-          <tr><td>4</td><td>ꦫ</td><td>Ra</td><td>4</td><td>8</td><td>4</td></tr>
-          <tr><td>5</td><td>ꦏ</td><td>Ka (Q/Kh)</td><td>5</td><td>8</td><td>5</td></tr>
-          <tr><td>6</td><td>ꦢ</td><td>Da</td><td>6</td><td>4</td><td>1</td></tr>
-          <tr><td>7</td><td>ꦠ</td><td>Ta</td><td>7</td><td>4</td><td>2</td></tr>
-          <tr><td>8</td><td>ꦱ</td><td>Sa (Sy)</td><td>8</td><td>12</td><td>3</td></tr>
-          <tr><td>9</td><td>ꦮ</td><td>Wa</td><td>9</td><td>6</td><td>4</td></tr>
-          <tr><td>10</td><td>ꦭ</td><td>La</td><td>10</td><td>6</td><td>5</td></tr>
-          <tr><td>11</td><td>ꦥ</td><td>Pa (F/V)</td><td>11</td><td>8</td><td>1</td></tr>
-          <tr><td>12</td><td>ꦝ</td><td>Dha</td><td>12</td><td>6</td><td>2</td></tr>
-          <tr><td>13</td><td>ꦗ</td><td>Ja (Z)</td><td>13</td><td>3</td><td>3</td></tr>
-          <tr><td>14</td><td>ꦪ</td><td>Ya</td><td>14</td><td>10</td><td>4</td></tr>
-          <tr><td>15</td><td>ꦚ</td><td>Nya</td><td>15</td><td>6</td><td>5</td></tr>
-          <tr><td>16</td><td>ꦩ</td><td>Ma</td><td>16</td><td>4</td><td>1</td></tr>
-          <tr><td>17</td><td>ꦒ</td><td>Ga (Gh)</td><td>17</td><td>6</td><td>2</td></tr>
-          <tr><td>18</td><td>ꦧ</td><td>Ba</td><td>18</td><td>2</td><td>3</td></tr>
-          <tr><td>19</td><td>ꦛ</td><td>Tha</td><td>19</td><td>6</td><td>4</td></tr>
-          <tr><td>20</td><td>ꦔ</td><td>Nga</td><td>20</td><td>6</td><td>5</td></tr>
+          <tr><td>1</td><td>&#4324;</td><td>Ha (A/I/U/E/O)</td><td>1</td><td>10</td><td>1</td></tr>
+          <tr><td>2</td><td>&#4327;</td><td>Na</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td>3</td><td>&#4325;</td><td>Ca</td><td>3</td><td>3</td><td>3</td></tr>
+          <tr><td>4</td><td>&#4331;</td><td>Ra</td><td>4</td><td>8</td><td>4</td></tr>
+          <tr><td>5</td><td>&#4319;</td><td>Ka (Q/Kh)</td><td>5</td><td>8</td><td>5</td></tr>
+          <tr><td>6</td><td>&#4322;</td><td>Da</td><td>6</td><td>4</td><td>1</td></tr>
+          <tr><td>7</td><td>&#4320;</td><td>Ta</td><td>7</td><td>4</td><td>2</td></tr>
+          <tr><td>8</td><td>&#4335;</td><td>Sa (Sy)</td><td>8</td><td>12</td><td>3</td></tr>
+          <tr><td>9</td><td>&#4334;</td><td>Wa</td><td>9</td><td>6</td><td>4</td></tr>
+          <tr><td>10</td><td>&#4333;</td><td>La</td><td>10</td><td>6</td><td>5</td></tr>
+          <tr><td>11</td><td>&#4325;</td><td>Pa (F/V)</td><td>11</td><td>8</td><td>1</td></tr>
+          <tr><td>12</td><td>&#4323;</td><td>Dha</td><td>12</td><td>6</td><td>2</td></tr>
+          <tr><td>13</td><td>&#4327;</td><td>Ja (Z)</td><td>13</td><td>3</td><td>3</td></tr>
+          <tr><td>14</td><td>&#4330;</td><td>Ya</td><td>14</td><td>10</td><td>4</td></tr>
+          <tr><td>15</td><td>&#4328;</td><td>Nya</td><td>15</td><td>6</td><td>5</td></tr>
+          <tr><td>16</td><td>&#4329;</td><td>Ma</td><td>16</td><td>4</td><td>1</td></tr>
+          <tr><td>17</td><td>&#4322;</td><td>Ga (Gh)</td><td>17</td><td>6</td><td>2</td></tr>
+          <tr><td>18</td><td>&#4327;</td><td>Ba</td><td>18</td><td>2</td><td>3</td></tr>
+          <tr><td>19</td><td>&#4321;</td><td>Tha</td><td>19</td><td>6</td><td>4</td></tr>
+          <tr><td>20</td><td>&#4326;</td><td>Nga</td><td>20</td><td>6</td><td>5</td></tr>
         </table>
       </div>
 
       <div class="method-item">
         <span class="tag tag-warn">3. Betaljemur Adammakna (Jodoh Sisa 8)</span>
-        <p style="font-size:0.83rem;">
+        <p style="font-size:0.82rem;">
           <strong>Rumus:</strong> <code>(Neptu Pria + Neptu Wanita) &divide; 8</code>, diambil <strong>angka sisanya</strong> (jika habis dibagi 8 maka sisa = 8):<br>
           &bull; <strong>1. Pegat:</strong> Rawan masalah ekonomi, kekuasaan, atau perselingkuhan.<br>
           &bull; <strong>2. Ratu:</strong> Dihormati lingkungan, harmonis, berwibawa.<br>
@@ -616,7 +884,7 @@
 
       <div class="method-item">
         <span class="tag tag-bad">4. Hari Naas, Puasa Apit Weton &amp; Laku Brahmacari</span>
-        <p style="font-size:0.83rem;">
+        <p style="font-size:0.82rem;">
           &bull; <strong>Dino Naas (Geblag):</strong> Dihitung 4 hari setelah hari kelahiran (misal Senin Legi &rarr; Kamis Wage).<br>
           &bull; <strong>Was Gede (Naas Ageng):</strong> Dihitung maju sebanyak jumlah neptu weton dari hari lahir.<br>
           &bull; <strong>Puasa Apit Weton &amp; Laku Brahmacari:</strong> Puasa 3 hari berturut-turut (H-1, hari H, H+1 weton) yang dipadukan dengan penjagaan energi vital (<em>NoFap / Semen Retention</em>) untuk memadatkan wadah batin, menguatkan doa, dan menyelaraskan tuah ucapan (<em>Sabdo Dadi</em>).
@@ -628,17 +896,57 @@
 </div>
 
 <nav class="bottom-nav">
-  <button class="active" onclick="switchTab('weton', this)"><span class="ico">&#9788;</span>Weton</button>
-  <button onclick="switchTab('nama', this)"><span class="ico">&#2949;</span>Nama</button>
-  <button onclick="switchTab('jodoh', this)"><span class="ico">&#9829;</span>Jodoh</button>
-  <button onclick="switchTab('rezeki', this)"><span class="ico">&#9733;</span>Rezeki</button>
-  <button onclick="switchTab('naas', this)"><span class="ico">&#9888;</span>Naas</button>
-  <button onclick="switchTab('tirakat', this)"><span class="ico">&#9889;</span>Tirakat</button>
-  <button onclick="switchTab('kitab', this)"><span class="ico">&#128214;</span>Kitab</button>
+  <button class="active" onclick="switchTab('weton', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+    <span>Weton</span>
+  </button>
+  <button onclick="switchTab('nama', this)">
+    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span>Nama</span>
+  </button>
+  <button onclick="switchTab('jodoh', this)">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Jodoh</span>
+  </button>
+  <button onclick="switchTab('rezeki', this)">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Rezeki</span>
+  </button>
+  <button onclick="switchTab('naas', this)">
+    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>Naas</span>
+  </button>
+  <button onclick="switchTab('tirakat', this)">
+    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>Tirakat</span>
+  </button>
+  <button onclick="switchTab('kitab', this)">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Kitab</span>
+  </button>
 </nav>
 
 <script>
-const HARI = [
+// =========================================================
+// MESIN ES5 MURNI (KOMPATIBEL ANDROID 4.4 KITKAT - ANDROID 12)
+// =========================================================
+
+var toastTimer = null;
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.style.display = 'none';
+  }, 2400);
+}
+
+function pad2(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+var HARI = [
   { nama: 'Minggu', neptu: 5, kam: 3, arah: 'Timur' },
   { nama: 'Senin',  neptu: 4, kam: 4, arah: 'Utara' },
   { nama: 'Selasa', neptu: 3, kam: 5, arah: 'Selatan' },
@@ -648,7 +956,7 @@ const HARI = [
   { nama: 'Sabtu',  neptu: 9, kam: 2, arah: 'Timur Laut' }
 ];
 
-const PASARAN = [
+var PASARAN = [
   { nama: 'Legi',   neptu: 5, kam: 2, arah: 'Timur (Putih)' },
   { nama: 'Pahing', neptu: 9, kam: 3, arah: 'Selatan (Merah)' },
   { nama: 'Pon',    neptu: 7, kam: 4, arah: 'Barat (Kuning)' },
@@ -656,41 +964,41 @@ const PASARAN = [
   { nama: 'Kliwon', neptu: 8, kam: 1, arah: 'Tengah / Pusat (Mancawarna)' }
 ];
 
-const HANACARAKA_DATA = {
-  ha:  { no: 1,  jw: 'ꦲ', latin: 'Ha',  carakan: 1,  centhini: 10, kolom: 1 },
-  na:  { no: 2,  jw: 'ꦤ', latin: 'Na',  carakan: 2,  centhini: 2,  kolom: 2 },
-  ca:  { no: 3,  jw: 'ꦕ', latin: 'Ca',  carakan: 3,  centhini: 3,  kolom: 3 },
-  ra:  { no: 4,  jw: 'ꦫ', latin: 'Ra',  carakan: 4,  centhini: 8,  kolom: 4 },
-  ka:  { no: 5,  jw: 'ꦏ', latin: 'Ka',  carakan: 5,  centhini: 8,  kolom: 5 },
-  da:  { no: 6,  jw: 'ꦢ', latin: 'Da',  carakan: 6,  centhini: 4,  kolom: 1 },
-  ta:  { no: 7,  jw: 'ꦠ', latin: 'Ta',  carakan: 7,  centhini: 4,  kolom: 2 },
-  sa:  { no: 8,  jw: 'ꦱ', latin: 'Sa',  carakan: 8,  centhini: 12, kolom: 3 },
-  wa:  { no: 9,  jw: 'ꦮ', latin: 'Wa',  carakan: 9,  centhini: 6,  kolom: 4 },
-  la:  { no: 10, jw: 'ꦭ', latin: 'La',  carakan: 10, centhini: 6,  kolom: 5 },
-  pa:  { no: 11, jw: 'ꦥ', latin: 'Pa',  carakan: 11, centhini: 8,  kolom: 1 },
-  dha: { no: 12, jw: 'ꦝ', latin: 'Dha', carakan: 12, centhini: 6,  kolom: 2 },
-  ja:  { no: 13, jw: 'ꦗ', latin: 'Ja',  carakan: 13, centhini: 3,  kolom: 3 },
-  ya:  { no: 14, jw: 'ꦪ', latin: 'Ya',  carakan: 14, centhini: 10, kolom: 4 },
-  nya: { no: 15, jw: 'ꦚ', latin: 'Nya', carakan: 15, centhini: 6,  kolom: 5 },
-  ma:  { no: 16, jw: 'ꦩ', latin: 'Ma',  carakan: 16, centhini: 4,  kolom: 1 },
-  ga:  { no: 17, jw: 'ꦒ', latin: 'Ga',  carakan: 17, centhini: 6,  kolom: 2 },
-  ba:  { no: 18, jw: 'ꦧ', latin: 'Ba',  carakan: 18, centhini: 2,  kolom: 3 },
-  tha: { no: 19, jw: 'ꦛ', latin: 'Tha', carakan: 19, centhini: 6,  kolom: 4 },
-  nga: { no: 20, jw: 'ꦔ', latin: 'Nga', carakan: 20, centhini: 6,  kolom: 5 }
+var HANACARAKA_DATA = {
+  ha:  { no: 1,  jw: '&#4324;', latin: 'Ha',  carakan: 1,  centhini: 10, kolom: 1 },
+  na:  { no: 2,  jw: '&#4327;', latin: 'Na',  carakan: 2,  centhini: 2,  kolom: 2 },
+  ca:  { no: 3,  jw: '&#4325;', latin: 'Ca',  carakan: 3,  centhini: 3,  kolom: 3 },
+  ra:  { no: 4,  jw: '&#4331;', latin: 'Ra',  carakan: 4,  centhini: 8,  kolom: 4 },
+  ka:  { no: 5,  jw: '&#4319;', latin: 'Ka',  carakan: 5,  centhini: 8,  kolom: 5 },
+  da:  { no: 6,  jw: '&#4322;', latin: 'Da',  carakan: 6,  centhini: 4,  kolom: 1 },
+  ta:  { no: 7,  jw: '&#4320;', latin: 'Ta',  carakan: 7,  centhini: 4,  kolom: 2 },
+  sa:  { no: 8,  jw: '&#4335;', latin: 'Sa',  carakan: 8,  centhini: 12, kolom: 3 },
+  wa:  { no: 9,  jw: '&#4334;', latin: 'Wa',  carakan: 9,  centhini: 6,  kolom: 4 },
+  la:  { no: 10, jw: '&#4333;', latin: 'La',  carakan: 10, centhini: 6,  kolom: 5 },
+  pa:  { no: 11, jw: '&#4325;', latin: 'Pa',  carakan: 11, centhini: 8,  kolom: 1 },
+  dha: { no: 12, jw: '&#4323;', latin: 'Dha', carakan: 12, centhini: 6,  kolom: 2 },
+  ja:  { no: 13, jw: '&#4327;', latin: 'Ja',  carakan: 13, centhini: 3,  kolom: 3 },
+  ya:  { no: 14, jw: '&#4330;', latin: 'Ya',  carakan: 14, centhini: 10, kolom: 4 },
+  nya: { no: 15, jw: '&#4328;', latin: 'Nya', carakan: 15, centhini: 6,  kolom: 5 },
+  ma:  { no: 16, jw: '&#4329;', latin: 'Ma',  carakan: 16, centhini: 4,  kolom: 1 },
+  ga:  { no: 17, jw: '&#4322;', latin: 'Ga',  carakan: 17, centhini: 6,  kolom: 2 },
+  ba:  { no: 18, jw: '&#4327;', latin: 'Ba',  carakan: 18, centhini: 2,  kolom: 3 },
+  tha: { no: 19, jw: '&#4321;', latin: 'Tha', carakan: 19, centhini: 6,  kolom: 4 },
+  nga: { no: 20, jw: '&#4326;', latin: 'Nga', carakan: 20, centhini: 6,  kolom: 5 }
 };
 
-const CARAKAN_LIST = [
+var CARAKAN_LIST = [
   'ha','na','ca','ra','ka','da','ta','sa','wa','la',
   'pa','dha','ja','ya','nya','ma','ga','ba','tha','nga'
 ];
 
-const WUKU_LIST = [
+var WUKU_LIST = [
   'Sinta','Landep','Wukir','Kurantil','Tolu','Gumbreg','Warigalit','Warigagung','Julungwangi','Sungsang',
   'Dungulan','Kuningan','Langkir','Mandasiya','Julungpujut','Pahang','Kuruwelut','Marakeh','Tambir','Medangkungan',
   'Maktal','Wuye','Manahil','Prangbakat','Bala','Wugu','Wayang','Kulawu','Dukut','Watugunung'
 ];
 
-const PARASAN = {
+var PARASAN = {
   7:  { nama: 'Pandita Kang Lelaku', watak: 'Suka bepergian jauh, berjiwa penasihat, agak sulit dinasihati jika sudah bertekad.' },
   8:  { nama: 'Lakuning Geni', watak: 'Emosional namun cepat reda, pemberani, bersemangat tinggi, tidak suka basa-basi.' },
   9:  { nama: 'Lakuning Angin', watak: 'Lincah, cerdas beradaptasi, pemikir cepat, namun arah hidup sering berubah sebelum menemukan pijakan kuat.' },
@@ -705,7 +1013,7 @@ const PARASAN = {
   18: { nama: 'Lakuning Paripurna', watak: 'Berkuasa, ambisi besar, serba bisa, perlu menjaga kerendahan hati.' }
 };
 
-const PANCASUDA = [
+var PANCASUDA = [
   null,
   { nama: 'Wasesa Segara', desc: 'Pemaaf, berwibawa, wawasan luas, dan rezekinya seluas lautan.' },
   { nama: 'Tunggak Semi', desc: 'Rezeki selalu tumbuh kembali meskipun sempat habis; pekerja ulet.' },
@@ -716,7 +1024,7 @@ const PANCASUDA = [
   { nama: 'Lebu Katiup Angin', desc: 'Dinamis, rezeki cepat mengalir masuk namun cepat keluar jika tidak dikelola ketat.' }
 ];
 
-const RAKAM = [
+var RAKAM = [
   null,
   { nama: 'Nuju Pati', desc: 'Banyak ujian batin di awal langkah; sangat dianjurkan tirakat/puasa weton.' },
   { nama: 'Kala Tinantang', desc: 'Berani dan tegas, namun perlu menahan amarah agar tidak memicu konflik.' },
@@ -726,7 +1034,7 @@ const RAKAM = [
   { nama: 'Macan Ketawan', desc: 'Disegani banyak orang, rezeki lancar, tetapi batin sering merasa gelisah.' }
 ];
 
-const PAL_SRIGATI = {
+var PAL_SRIGATI = {
   7:  [2, 1, 4, 2, 1, 5, 4, 2, 1, 4, 2, 1],
   8:  [1, 2, 1, 4, 5, 2, 1, 4, 5, 2, 1, 4],
   9:  [2, 4, 1, 2, 5, 4, 2, 1, 5, 4, 2, 1],
@@ -742,54 +1050,57 @@ const PAL_SRIGATI = {
 };
 
 function parseUTC(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
+  var parts = dateStr.split('-');
+  var y = parseInt(parts[0], 10);
+  var m = parseInt(parts[1], 10);
+  var d = parseInt(parts[2], 10);
   return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
 }
 
 function formatTglIndo(days) {
-  const dt = new Date(days * 86400000);
-  const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  return `${dt.getUTCDate()} ${bulan[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+  var dt = new Date(days * 86400000);
+  var bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return dt.getUTCDate() + ' ' + bulan[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
 }
 
 function hitungWeton(dateStr) {
-  const days = parseUTC(dateStr);
-  const hariIdx = (((days + 4) % 7) + 7) % 7;
-  const pasaranIdx = (((days + 3) % 5) + 5) % 5;
-  const hari = HARI[hariIdx];
-  const pasaran = PASARAN[pasaranIdx];
-  const neptu = hari.neptu + pasaran.neptu;
-  const kamTotal = hari.kam + pasaran.kam;
+  var days = parseUTC(dateStr);
+  var hariIdx = (((days + 4) % 7) + 7) % 7;
+  var pasaranIdx = (((days + 3) % 5) + 5) % 5;
+  var hari = HARI[hariIdx];
+  var pasaran = PASARAN[pasaranIdx];
+  var neptu = hari.neptu + pasaran.neptu;
+  var kamTotal = hari.kam + pasaran.kam;
 
-  const sundayDays = days - hariIdx;
-  const weeksDiff = Math.floor((sundayDays - 19778) / 7);
-  const wukuIdx = (((10 + weeksDiff) % 30) + 30) % 30;
-  const wuku = WUKU_LIST[wukuIdx];
+  var sundayDays = days - hariIdx;
+  var weeksDiff = Math.floor((sundayDays - 19778) / 7);
+  var wukuIdx = (((10 + weeksDiff) % 30) + 30) % 30;
+  var wuku = WUKU_LIST[wukuIdx];
 
-  const sisaPancasuda = neptu % 7 === 0 ? 7 : neptu % 7;
-  const sisaRakam = kamTotal % 6 === 0 ? 6 : kamTotal % 6;
+  var sisaPancasuda = neptu % 7 === 0 ? 7 : neptu % 7;
+  var sisaRakam = kamTotal % 6 === 0 ? 6 : kamTotal % 6;
 
   return {
-    days,
+    days: days,
     tglIndo: formatTglIndo(days),
-    hariIdx,
-    pasaranIdx,
-    hari,
-    pasaran,
-    weton: `${hari.nama} ${pasaran.nama}`,
-    neptu,
-    kamTotal,
-    wuku,
+    hariIdx: hariIdx,
+    pasaranIdx: pasaranIdx,
+    hari: hari,
+    pasaran: pasaran,
+    weton: hari.nama + ' ' + pasaran.nama,
+    neptu: neptu,
+    kamTotal: kamTotal,
+    wuku: wuku,
     parasan: PARASAN[neptu],
     pancasuda: PANCASUDA[sisaPancasuda],
-    sisaPancasuda,
+    sisaPancasuda: sisaPancasuda,
     rakam: RAKAM[sisaRakam],
-    sisaRakam
+    sisaRakam: sisaRakam
   };
 }
 
 function getPantanganKhusus(w) {
-  const notes = [];
+  var notes = [];
   if (w.weton === 'Senin Legi') {
     notes.push('Pantangan Usia Muda (Adammakna): Pemilik weton Senin Legi umumnya mengalami ujian kestabilan sebelum usia 30 tahun; kesuksesan besar mulai terbuka setelah matang usia 30 tahun ke atas.');
   }
@@ -802,132 +1113,131 @@ function getPantanganKhusus(w) {
   if (w.pasaran.nama === 'Pahing') {
     notes.push('Pantangan Pasaran Pahing: Hindari benturan pasaran Wage untuk urusan akad/perjanjian penting.');
   }
-  notes.push(`Arah Kejayaan Sandang Pangan: Utamakan arah ${w.hari.arah} (berdasarkan hari ${w.hari.nama}) atau ${w.pasaran.arah} (berdasarkan pasaran ${w.pasaran.nama}).`);
+  notes.push('Arah Kejayaan Sandang Pangan: Utamakan arah ' + w.hari.arah + ' (hari ' + w.hari.nama + ') atau ' + w.pasaran.arah + ' (pasaran ' + w.pasaran.nama + ').');
   return notes;
 }
 
 function prosesWeton() {
-  const nama = document.getElementById('w-nama').value.trim() || 'Hamba Allah';
-  const tgl = document.getElementById('w-tgl').value;
+  var nama = document.getElementById('w-nama').value.replace(/^\s+|\s+$/g, '') || 'Hamba Allah';
+  var tgl = document.getElementById('w-tgl').value;
   if (!tgl) return;
-  const w = hitungWeton(tgl);
-  const pantangan = getPantanganKhusus(w);
+  var w = hitungWeton(tgl);
+  var pantangan = getPantanganKhusus(w);
 
-  document.getElementById('hasil-weton').innerHTML = `
-    <div class="card">
-      <div class="card-title">&#128302; Hasil Pemecahan: ${nama}</div>
-      <p style="font-size:0.83rem; color:var(--muted);">Kelahiran: ${w.tglIndo}</p>
-      <div class="stat-grid">
-        <div class="stat-box"><div class="lbl">Weton</div><div class="val">${w.weton}</div></div>
-        <div class="stat-box"><div class="lbl">Jumlah Neptu</div><div class="val">${w.neptu}</div></div>
-        <div class="stat-box"><div class="lbl">Wuku</div><div class="val">${w.wuku}</div></div>
-      </div>
+  var pantanganHtml = '';
+  for (var i = 0; i < pantangan.length; i++) {
+    pantanganHtml += '<li style="margin-bottom:5px;">' + pantangan[i] + '</li>';
+  }
 
-      <div class="formula-box">
-        <strong>Cara Hitung Neptu (Adammakna):</strong><br>
-        &bull; Neptu Hari <strong>${w.hari.nama}</strong> = ${w.hari.neptu}<br>
-        &bull; Neptu Pasaran <strong>${w.pasaran.nama}</strong> = ${w.pasaran.neptu}<br>
-        &bull; Total Neptu = ${w.hari.neptu} + ${w.pasaran.neptu} = <strong>${w.neptu}</strong>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-good">Parasan: ${w.parasan.nama} (Neptu ${w.neptu})</span>
-        <p style="font-size:0.85rem;">${w.parasan.watak}</p>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-warn">Pancasuda: ${w.pancasuda.nama}</span>
-        <p style="font-size:0.85rem;">${w.pancasuda.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung Pancasuda:</strong> Total Neptu (${w.neptu}) &divide; 7 = ${Math.floor(w.neptu/7)} sisa <strong>${w.sisaPancasuda}</strong> (${w.pancasuda.nama}).
-        </div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-good">Rakam Kamarokam: ${w.rakam.nama}</span>
-        <p style="font-size:0.85rem;">${w.rakam.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung Rakam:</strong> Kamarokam ${w.hari.nama} (${w.hari.kam}) + ${w.pasaran.nama} (${w.pasaran.kam}) = ${w.kamTotal} &divide; 6 sisa <strong>${w.sisaRakam}</strong> (${w.rakam.nama}).
-        </div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-bad">Pantangan &amp; Nasihat Leluhur</span>
-        <ul style="padding-left:18px; font-size:0.84rem; color:#d6dce5;">
-          ${pantangan.map(p => `<li style="margin-bottom:5px;">${p}</li>`).join('')}
-        </ul>
-      </div>
-    </div>
-  `;
+  document.getElementById('hasil-weton').innerHTML =
+    '<div class="card">' +
+      '<div class="card-title">&#128302; Hasil Pemecahan: ' + nama + '</div>' +
+      '<p style="font-size:0.82rem; color:#96a2b6;">Kelahiran: ' + w.tglIndo + '</p>' +
+      '<div class="flex-row stat-wrap">' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Weton</div><div class="val">' + w.weton + '</div></div></div>' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Neptu</div><div class="val">' + w.neptu + '</div></div></div>' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Wuku</div><div class="val">' + w.wuku + '</div></div></div>' +
+      '</div>' +
+      '<div class="formula-box">' +
+        '<strong>Cara Hitung Neptu (Adammakna):</strong><br>' +
+        '&bull; Neptu Hari <strong>' + w.hari.nama + '</strong> = ' + w.hari.neptu + '<br>' +
+        '&bull; Neptu Pasaran <strong>' + w.pasaran.nama + '</strong> = ' + w.pasaran.neptu + '<br>' +
+        '&bull; Total Neptu = ' + w.hari.neptu + ' + ' + w.pasaran.neptu + ' = <strong>' + w.neptu + '</strong>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-good">Parasan: ' + w.parasan.nama + ' (Neptu ' + w.neptu + ')</span>' +
+        '<p style="font-size:0.84rem;">' + w.parasan.watak + '</p>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-warn">Pancasuda: ' + w.pancasuda.nama + '</span>' +
+        '<p style="font-size:0.84rem;">' + w.pancasuda.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung Pancasuda:</strong> Total Neptu (' + w.neptu + ') &divide; 7 = ' + Math.floor(w.neptu / 7) + ' sisa <strong>' + w.sisaPancasuda + '</strong> (' + w.pancasuda.nama + ').</div>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-good">Rakam Kamarokam: ' + w.rakam.nama + '</span>' +
+        '<p style="font-size:0.84rem;">' + w.rakam.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung Rakam:</strong> Kamarokam ' + w.hari.nama + ' (' + w.hari.kam + ') + ' + w.pasaran.nama + ' (' + w.pasaran.kam + ') = ' + w.kamTotal + ' &divide; 6 sisa <strong>' + w.sisaRakam + '</strong> (' + w.rakam.nama + ').</div>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-bad">Pantangan &amp; Nasihat Leluhur</span>' +
+        '<ul style="padding-left:18px; font-size:0.83rem; color:#d2dae6;">' + pantanganHtml + '</ul>' +
+      '</div>' +
+    '</div>';
 }
 
 // ==========================================
 // MESIN PEMECAH NAMA HANACARAKA (5 SUMBER)
 // ==========================================
 function mapKonsonanKeAksara(c) {
-  const map = {
-    h: 'ha',
-    n: 'na',
-    c: 'ca',
-    r: 'ra',
+  var map = {
+    h: 'ha', n: 'na', c: 'ca', r: 'ra',
     k: 'ka', q: 'ka', kh: 'ka',
-    d: 'da',
-    t: 'ta',
+    d: 'da', t: 'ta',
     s: 'sa', sy: 'sa', sh: 'sa',
-    w: 'wa',
-    l: 'la',
+    w: 'wa', l: 'la',
     p: 'pa', f: 'pa', v: 'pa',
-    dh: 'dha',
-    j: 'ja', z: 'ja',
-    y: 'ya',
-    ny: 'nya',
-    m: 'ma',
+    dh: 'dha', j: 'ja', z: 'ja',
+    y: 'ya', ny: 'nya', m: 'ma',
     g: 'ga', gh: 'ga',
-    b: 'ba',
-    th: 'tha',
-    ng: 'nga'
+    b: 'ba', th: 'tha', ng: 'nga'
   };
   return map[c] || 'ha';
 }
 
 function nilaiSandhanganVokal(v) {
-  const map = { a: 0, i: 1, u: 2, e: 3, o: 4 };
+  var map = { a: 0, i: 1, u: 2, e: 3, o: 4 };
   return map[v] !== undefined ? map[v] : 0;
 }
 
-function pecahHanacaraka(namaLengkap, hitungSigeg = true) {
-  const words = namaLengkap.trim().split(/\s+/).filter(Boolean);
-  const hasilSukuKata = [];
+function isDigraph(two) {
+  var list = ['ng', 'ny', 'dh', 'th', 'kh', 'gh', 'sy', 'sh'];
+  return list.indexOf(two) !== -1;
+}
 
-  for (let wIndex = 0; wIndex < words.length; wIndex++) {
-    const rawWord = words[wIndex];
-    const clean = rawWord.toLowerCase().replace(/[^a-z]/g, '');
+function isVokal(ch) {
+  return 'aiueo'.indexOf(ch) !== -1;
+}
+
+function pecahHanacaraka(namaLengkap, hitungSigeg) {
+  if (typeof hitungSigeg === 'undefined') hitungSigeg = true;
+  var rawWords = namaLengkap.replace(/^\s+|\s+$/g, '').split(/\s+/);
+  var hasilSukuKata = [];
+
+  for (var wIndex = 0; wIndex < rawWords.length; wIndex++) {
+    var rawWord = rawWords[wIndex];
+    if (!rawWord) continue;
+    var clean = rawWord.toLowerCase().replace(/[^a-z]/g, '');
     if (!clean) continue;
 
-    const tokens = [];
-    let i = 0;
+    var tokens = [];
+    var i = 0;
     while (i < clean.length) {
-      const two = clean.slice(i, i + 2);
-      if (['ng', 'ny', 'dh', 'th', 'kh', 'gh', 'sy', 'sh'].includes(two)) {
+      var two = clean.slice(i, i + 2);
+      if (isDigraph(two)) {
         tokens.push({ type: 'C', val: two, disp: rawWord.slice(i, i + 2) });
         i += 2;
-      } else if ('aiueo'.includes(clean[i])) {
-        tokens.push({ type: 'V', val: clean[i], disp: rawWord[i] });
+      } else if (isVokal(clean.charAt(i))) {
+        tokens.push({ type: 'V', val: clean.charAt(i), disp: rawWord.charAt(i) });
         i += 1;
       } else {
-        tokens.push({ type: 'C', val: clean[i], disp: rawWord[i] });
+        tokens.push({ type: 'C', val: clean.charAt(i), disp: rawWord.charAt(i) });
         i += 1;
       }
     }
 
-    if (!tokens.some(t => t.type === 'V')) {
-      const key = mapKonsonanKeAksara(tokens[0].val);
+    var hasVowel = false;
+    for (var tv = 0; tv < tokens.length; tv++) {
+      if (tokens[tv].type === 'V') { hasVowel = true; break; }
+    }
+
+    if (!hasVowel) {
+      var keySingle = mapKonsonanKeAksara(tokens[0].val);
       hasilSukuKata.push({
         wordIdx: wIndex,
         word: rawWord,
         suku: rawWord,
-        aksaraKey: key,
-        data: HANACARAKA_DATA[key],
+        aksaraKey: keySingle,
+        data: HANACARAKA_DATA[keySingle],
         sandhangan: 0,
         sigegVal: 0,
         sigegText: ''
@@ -935,26 +1245,26 @@ function pecahHanacaraka(namaLengkap, hitungSigeg = true) {
       continue;
     }
 
-    let idx = 0;
+    var idx = 0;
     while (idx < tokens.length) {
-      let vIdx = idx;
+      var vIdx = idx;
       while (vIdx < tokens.length && tokens[vIdx].type !== 'V') {
         vIdx++;
       }
       if (vIdx >= tokens.length) break;
 
-      const onsetCount = vIdx - idx;
-      let aksaraKey = 'ha';
+      var onsetCount = vIdx - idx;
+      var aksaraKey = 'ha';
       if (onsetCount >= 1) {
         aksaraKey = mapKonsonanKeAksara(tokens[idx].val);
       }
 
-      const vokalChar = tokens[vIdx].val;
-      const sandhangan = nilaiSandhanganVokal(vokalChar);
+      var vokalChar = tokens[vIdx].val;
+      var sandhangan = nilaiSandhanganVokal(vokalChar);
 
-      let endIdx = vIdx + 1;
-      let sigegKey = null;
-      let sigegDisp = '';
+      var endIdx = vIdx + 1;
+      var sigegKey = null;
+      var sigegDisp = '';
       if (endIdx < tokens.length && tokens[endIdx].type === 'C') {
         if (endIdx + 1 >= tokens.length || tokens[endIdx + 1].type === 'C') {
           sigegKey = mapKonsonanKeAksara(tokens[endIdx].val);
@@ -963,18 +1273,21 @@ function pecahHanacaraka(namaLengkap, hitungSigeg = true) {
         }
       }
 
-      const sukuDisp = tokens.slice(idx, endIdx).map(t => t.disp).join('');
-      const sigegVal = (hitungSigeg && sigegKey) ? HANACARAKA_DATA[sigegKey].kolom : 0;
+      var sukuDisp = '';
+      for (var s = idx; s < endIdx; s++) {
+        sukuDisp += tokens[s].disp;
+      }
+      var sigegVal = (hitungSigeg && sigegKey) ? HANACARAKA_DATA[sigegKey].kolom : 0;
 
       hasilSukuKata.push({
         wordIdx: wIndex,
         word: rawWord,
         suku: sukuDisp,
-        aksaraKey,
+        aksaraKey: aksaraKey,
         data: HANACARAKA_DATA[aksaraKey],
-        sandhangan,
-        sigegVal,
-        sigegText: sigegDisp ? `Sigeg -${sigegDisp} (+${sigegVal})` : ''
+        sandhangan: sandhangan,
+        sigegVal: sigegVal,
+        sigegText: sigegDisp ? ('Sigeg -' + sigegDisp + ' (+' + sigegVal + ')') : ''
       });
 
       idx = endIdx;
@@ -985,25 +1298,34 @@ function pecahHanacaraka(namaLengkap, hitungSigeg = true) {
 }
 
 function analisisSatuNama(nama, tgl, hitungSigeg) {
-  const list = pecahHanacaraka(nama, hitungSigeg);
-  if (list.length === 0) return null;
+  var list = pecahHanacaraka(nama, hitungSigeg);
+  if (list.length === 0) return '';
 
-  const totalCarakan = list.reduce((s, x) => s + x.data.carakan + x.sigegVal, 0);
-  const totalCenthini = list.reduce((s, x) => s + x.data.centhini, 0);
-  const totalKolom = list.reduce((s, x) => s + x.data.kolom, 0);
-  const totalSabdaGuru = list.reduce((s, x) => s + x.data.carakan + x.sandhangan + x.sigegVal, 0);
+  var totalCarakan = 0;
+  var totalCenthini = 0;
+  var totalKolom = 0;
+  var totalSabdaGuru = 0;
+  var i;
 
-  const sisa5Carakan = totalCarakan % 5 === 0 ? 5 : totalCarakan % 5;
-  const makna5 = {
+  for (i = 0; i < list.length; i++) {
+    totalCarakan += list[i].data.carakan + list[i].sigegVal;
+    totalCenthini += list[i].data.centhini;
+    totalKolom += list[i].data.kolom;
+    totalSabdaGuru += list[i].data.carakan + list[i].sandhangan + list[i].sigegVal;
+  }
+
+  var sisa5Carakan = totalCarakan % 5 === 0 ? 5 : totalCarakan % 5;
+  var mapMakna5 = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Murah sandang pangan, mudah mendapat simpati dan rezeki yang mengalir lancar.' },
     2: { nama: 'LUNGGUH', status: 'tag-good', desc: 'Memiliki derajat, wibawa kepemimpinan, dan dihormati dalam pergaulan maupun pekerjaan.' },
     3: { nama: 'GEDHONG', status: 'tag-good', desc: 'Berpotensi meraih kemapanan materi, pandai menyimpan aset, dan hidup berkecukupan.' },
     4: { nama: 'LARA', status: 'tag-warn', desc: 'Nama memiliki bobot ujian batin/fisik di masa merintis; menguatkan karakter lewat tirakat dan kesabaran.' },
     5: { nama: 'PATI (Purna)', status: 'tag-bad', desc: 'Hitungan genap/habis (Pati); bermakna sering mengalami titik balik besar atau harus mengalah sebelum menemukan jalan sukses.' }
-  }[sisa5Carakan];
+  };
+  var makna5 = mapMakna5[sisa5Carakan];
 
-  const sisa7Centhini = totalCenthini % 7 === 0 ? 7 : totalCenthini % 7;
-  const makna7Centhini = {
+  var sisa7Centhini = totalCenthini % 7 === 0 ? 7 : totalCenthini % 7;
+  var mapMakna7 = {
     1: { nama: 'SEGARA ALIT', status: 'tag-good', desc: 'Berhati lapang (pradah), bijaksana, mampu menampung berbagai persoalan hidup.' },
     2: { nama: 'KIDANG ANCIK-ANCIK', status: 'tag-bad', desc: 'Watak lincah namun mudah gelisah, sensitif, dan perlu mengendalikan rasa iri atau prasangka.' },
     3: { nama: 'SATRIYA WIBAWA', status: 'tag-good', desc: 'Berwibawa tinggi, murah rezeki, senang pada keutamaan dan sering mendapat keberuntungan.' },
@@ -1011,150 +1333,149 @@ function analisisSatuNama(nama, tgl, hitungSigeg) {
     5: { nama: 'SATRIYA WIRANG', status: 'tag-bad', desc: 'Sering diuji harga diri atau kesalahpahaman sosial; disarankan banyak berbuat kebajikan dan tirakat.' },
     6: { nama: 'SUMUR SAPUCUKING GUNUNG', status: 'tag-warn', desc: 'Rezeki dan kedudukan berada di titik tengah (cukupan, stabil, tidak berlebihan).' },
     7: { nama: 'PURNAMASIDHI', status: 'tag-good', desc: 'Membawa cahaya terang di hati, cerdas, jernih dalam berpikir, dan disegani.' }
-  }[sisa7Centhini];
+  };
+  var makna7Centhini = mapMakna7[sisa7Centhini];
 
-  const sisa5Kolom = totalKolom % 5 === 0 ? 5 : totalKolom % 5;
-  const makna5Kolom = {
+  var sisa5Kolom = totalKolom % 5 === 0 ? 5 : totalKolom % 5;
+  var mapKolom5 = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Membawa keberkahan rezeki dan kelancaran usaha.' },
     2: { nama: 'LUNGGUH', status: 'tag-good', desc: 'Cocok untuk peran pemimpin, penasihat, atau tokoh masyarakat.' },
     3: { nama: 'GEDHONG', status: 'tag-good', desc: 'Kuat dalam pengelolaan harta dan kesejahteraan keluarga.' },
     4: { nama: 'LORO', status: 'tag-warn', desc: 'Perlu menjaga kesehatan dan ketenangan pikiran.' },
     5: { nama: 'PATI', status: 'tag-bad', desc: 'Sifat nama berat; dianjurkan menyelaraskan dengan nama panggilan sehari-hari yang bernilai Sri/Lungguh/Gedhong.' }
-  }[sisa5Kolom];
+  };
+  var makna5Kolom = mapKolom5[sisa5Kolom];
 
-  const sisa4Sabda = totalSabdaGuru % 4 === 0 ? 4 : totalSabdaGuru % 4;
-  const makna4Sabda = {
+  var sisa4Sabda = totalSabdaGuru % 4 === 0 ? 4 : totalSabdaGuru % 4;
+  var mapSabda4 = {
     1: { nama: 'GENTO', status: 'tag-warn', desc: 'Ujian keteguhan hati di awal perjalanan, kuat dalam tirakat ilmu.' },
     2: { nama: 'GEMBILI', status: 'tag-good', desc: 'Subur rezeki, banyak dukungan keluarga dan relasi.' },
     3: { nama: 'SRI', status: 'tag-good', desc: 'Tentram, makmur sandang pangan, disukai banyak orang.' },
     4: { nama: 'PUNGGEL', status: 'tag-bad', desc: 'Rentan terputus rencana di tengah jalan jika tidak konsisten.' }
-  }[sisa4Sabda];
+  };
+  var makna4Sabda = mapSabda4[sisa4Sabda];
 
-  const wordsMap = {};
-  list.forEach(item => {
-    if (!wordsMap[item.wordIdx]) wordsMap[item.wordIdx] = { word: item.word, sum: 0 };
-    wordsMap[item.wordIdx].sum += item.data.carakan + item.sigegVal;
-  });
-  const wordEntries = Object.values(wordsMap).map(w => {
-    const s5 = w.sum % 5 === 0 ? 5 : w.sum % 5;
-    const lbl5 = ['','Sri','Lungguh','Gedhong','Lara','Pati'][s5];
-    return `${w.word} (${w.sum} &rarr; ${lbl5})`;
-  });
-
-  let wetonSyncHtml = '';
-  if (tgl) {
-    const w = hitungWeton(tgl);
-    const idxAksaraWeton = (w.neptu - 1) % 20;
-    const aksaraWeton = HANACARAKA_DATA[CARAKAN_LIST[idxAksaraWeton]];
-    const aksaraAwalNama = list[0].data;
-    const cocokAwal = aksaraAwalNama.latin === aksaraWeton.latin;
-
-    const gabungWetonNama = (w.neptu + totalCarakan) % 5 === 0 ? 5 : (w.neptu + totalCarakan) % 5;
-    const namaGabung5 = ['','SRI (Sangat Selaras - Rezeki)','LUNGGUH (Selaras - Derajat)','GEDHONG (Selaras - Kemakmuran)','LARA (Kurang Selaras - Ujian)','PATI (Berat - Perlu Tebusan Weton)'][gabungWetonNama];
-
-    const gabungSisa8 = (w.neptu + totalCarakan) % 8 === 0 ? 8 : (w.neptu + totalCarakan) % 8;
-    const namaGabung8 = ['','Pegat (Ujian)','Ratu (Berwibawa)','Jodoh (Menyatu dengan jiwa)','Topo (Matang lewat tirakat)','Tinari (Lancar rezeki)','Padu (Dinamis)','Sujanan (Waspada)','Pesthi (Tentram & langgeng)'][gabungSisa8];
-
-    wetonSyncHtml = `
-      <div class="method-item">
-        <span class="tag ${gabungWetonNama <= 3 ? 'tag-good' : 'tag-warn'}">Metode 5: Keselarasan Nama dengan Weton (${w.weton})</span>
-        <p style="font-size:0.84rem;">
-          &bull; <strong>Aksara Weton Kelahiran:</strong> Neptu ${w.weton} = <strong>${w.neptu}</strong> &rarr; urutan ke-${w.neptu} Hanacaraka adalah <strong>${aksaraWeton.jw} (${aksaraWeton.latin})</strong>. Aksara awal nama Anda adalah <strong>${aksaraAwalNama.jw} (${aksaraAwalNama.latin})</strong> (${cocokAwal ? 'Tepat sejalur dengan aksara weton!' : 'Berbeda aksara awal, selaraskan lewat makna gabungan'}).<br>
-          &bull; <strong>Gabungan Weton (${w.neptu}) + Carakan (${totalCarakan}) = ${w.neptu + totalCarakan} &divide; 5:</strong> Jatuh pada <strong>${namaGabung5}</strong>.<br>
-          &bull; <strong>Kecocokan Jiwa &amp; Nama (${w.neptu + totalCarakan} &divide; 8):</strong> Jatuh pada <strong>${namaGabung8}</strong>.
-        </p>
-      </div>
-    `;
+  var wordsMap = {};
+  var wordOrder = [];
+  for (i = 0; i < list.length; i++) {
+    var it = list[i];
+    if (!wordsMap[it.wordIdx]) {
+      wordsMap[it.wordIdx] = { word: it.word, sum: 0 };
+      wordOrder.push(it.wordIdx);
+    }
+    wordsMap[it.wordIdx].sum += it.data.carakan + it.sigegVal;
+  }
+  var wordArr = [];
+  var lbl5Arr = ['', 'Sri', 'Lungguh', 'Gedhong', 'Lara', 'Pati'];
+  for (i = 0; i < wordOrder.length; i++) {
+    var wObj = wordsMap[wordOrder[i]];
+    var s5 = wObj.sum % 5 === 0 ? 5 : wObj.sum % 5;
+    wordArr.push(wObj.word + ' (' + wObj.sum + ' &rarr; ' + lbl5Arr[s5] + ')');
   }
 
-  return `
-    <div class="card">
-      <div class="card-title">&#2949; Hasil Pemecahan Nama: ${nama}</div>
-      <p style="font-size:0.82rem; color:var(--muted);">
-        Dipecah menjadi <strong>${list.length} suku kata aksara Jawa</strong> &bull; Per kata: ${wordEntries.join(' | ')}
-      </p>
+  var pillsHtml = '';
+  var carakanSteps = [];
+  var centhiniSteps = [];
+  var kolomSteps = [];
+  for (i = 0; i < list.length; i++) {
+    var x = list[i];
+    pillsHtml +=
+      '<div class="aksara-pill">' +
+        '<div class="jw">' + x.data.jw + '</div>' +
+        '<div class="syl">' + x.suku + ' (' + x.data.latin + ')</div>' +
+        '<div class="num">C:' + x.data.carakan + ' | S:' + x.data.centhini + ' | L:' + x.data.kolom + '</div>' +
+        (x.sigegText ? '<div class="num" style="color:#f0c94d;">' + x.sigegText + '</div>' : '') +
+      '</div>';
+    carakanSteps.push(x.suku + ' (' + (x.data.carakan + x.sigegVal) + ')');
+    centhiniSteps.push(x.suku + ' (' + x.data.centhini + ')');
+    kolomSteps.push(x.suku + ' (' + x.data.kolom + ')');
+  }
 
-      <div class="aksara-grid">
-        ${list.map(item => `
-          <div class="aksara-pill">
-            <div class="jw">${item.data.jw}</div>
-            <div class="syl">${item.suku} (${item.data.latin})</div>
-            <div class="num">C:${item.data.carakan} | S:${item.data.centhini} | L:${item.data.kolom}</div>
-            ${item.sigegText ? `<div class="num" style="color:var(--gold);">${item.sigegText}</div>` : ''}
-          </div>
-        `).join('')}
-      </div>
+  var wetonSyncHtml = '';
+  if (tgl) {
+    var w = hitungWeton(tgl);
+    var idxAksaraWeton = (w.neptu - 1) % 20;
+    var aksaraWeton = HANACARAKA_DATA[CARAKAN_LIST[idxAksaraWeton]];
+    var aksaraAwalNama = list[0].data;
+    var cocokAwal = aksaraAwalNama.latin === aksaraWeton.latin;
 
-      <div class="stat-grid-2">
-        <div class="stat-box"><div class="lbl">Neptu Carakan</div><div class="val">${totalCarakan}</div></div>
-        <div class="stat-box"><div class="lbl">Neptu Centhini</div><div class="val">${totalCenthini}</div></div>
-        <div class="stat-box"><div class="lbl">Neptu Lajur 5</div><div class="val">${totalKolom}</div></div>
-        <div class="stat-box"><div class="lbl">Neptu Sabda Guru</div><div class="val">${totalSabdaGuru}</div></div>
-      </div>
+    var gabungWetonNama = (w.neptu + totalCarakan) % 5 === 0 ? 5 : (w.neptu + totalCarakan) % 5;
+    var namaGabung5Arr = ['', 'SRI (Sangat Selaras - Rezeki)', 'LUNGGUH (Selaras - Derajat)', 'GEDHONG (Selaras - Kemakmuran)', 'LARA (Kurang Selaras - Ujian)', 'PATI (Berat - Perlu Tebusan Weton)'];
 
-      <div class="method-item">
-        <span class="tag ${makna5.status}">Metode 1 (Urutan Carakan 1–20 &divide; 5): ${makna5.nama}</span>
-        <p style="font-size:0.84rem;">${makna5.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.carakan + x.sigegVal})`).join(' + ')} = <strong>${totalCarakan}</strong> &divide; 5 = ${Math.floor(totalCarakan/5)} sisa <strong>${sisa5Carakan} (${makna5.nama})</strong>.
-        </div>
-      </div>
+    var gabungSisa8 = (w.neptu + totalCarakan) % 8 === 0 ? 8 : (w.neptu + totalCarakan) % 8;
+    var namaGabung8Arr = ['', 'Pegat (Ujian)', 'Ratu (Berwibawa)', 'Jodoh (Menyatu dengan jiwa)', 'Topo (Matang lewat tirakat)', 'Tinari (Lancar rezeki)', 'Padu (Dinamis)', 'Sujanan (Waspada)', 'Pesthi (Tentram & langgeng)'];
 
-      <div class="method-item">
-        <span class="tag ${makna7Centhini.status}">Metode 2 (Serat Centhini &divide; 7): ${makna7Centhini.nama}</span>
-        <p style="font-size:0.84rem;">${makna7Centhini.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.centhini})`).join(' + ')} = <strong>${totalCenthini}</strong> &divide; 7 = ${Math.floor(totalCenthini/7)} sisa <strong>${sisa7Centhini} (${makna7Centhini.nama})</strong>.
-        </div>
-      </div>
+    wetonSyncHtml =
+      '<div class="method-item">' +
+        '<span class="tag ' + (gabungWetonNama <= 3 ? 'tag-good' : 'tag-warn') + '">Metode 5: Keselarasan Nama dengan Weton (' + w.weton + ')</span>' +
+        '<p style="font-size:0.83rem;">' +
+          '&bull; <strong>Aksara Weton Kelahiran:</strong> Neptu ' + w.weton + ' = <strong>' + w.neptu + '</strong> &rarr; urutan ke-' + w.neptu + ' Hanacaraka adalah <strong>' + aksaraWeton.jw + ' (' + aksaraWeton.latin + ')</strong>. Aksara awal nama Anda adalah <strong>' + aksaraAwalNama.jw + ' (' + aksaraAwalNama.latin + ')</strong> (' + (cocokAwal ? 'Tepat sejalur dengan aksara weton!' : 'Berbeda aksara awal, selaraskan lewat makna gabungan') + ').<br>' +
+          '&bull; <strong>Gabungan Weton (' + w.neptu + ') + Carakan (' + totalCarakan + ') = ' + (w.neptu + totalCarakan) + ' &divide; 5:</strong> Jatuh pada <strong>' + namaGabung5Arr[gabungWetonNama] + '</strong>.<br>' +
+          '&bull; <strong>Kecocokan Jiwa &amp; Nama (' + (w.neptu + totalCarakan) + ' &divide; 8):</strong> Jatuh pada <strong>' + namaGabung8Arr[gabungSisa8] + '</strong>.' +
+        '</p>' +
+      '</div>';
+  }
 
-      <div class="method-item">
-        <span class="tag ${makna5Kolom.status}">Metode 3 (Lajur Adammakna 1–5 &divide; 5): ${makna5Kolom.nama}</span>
-        <p style="font-size:0.84rem;">${makna5Kolom.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.kolom})`).join(' + ')} = <strong>${totalKolom}</strong> &divide; 5 = ${Math.floor(totalKolom/5)} sisa <strong>${sisa5Kolom} (${makna5Kolom.nama})</strong>.
-        </div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag ${makna4Sabda.status}">Metode 4 (Primbon Sabda Guru + Sandhangan &divide; 4): ${makna4Sabda.nama}</span>
-        <p style="font-size:0.84rem;">${makna4Sabda.desc}</p>
-        <div class="formula-box">
-          <strong>Cara Hitung:</strong> Carakan + Sandhangan Vokal (a=0, i=1, u=2, e=3, o=4) = <strong>${totalSabdaGuru}</strong> &divide; 4 sisa <strong>${sisa4Sabda} (${makna4Sabda.nama})</strong>.
-        </div>
-      </div>
-
-      ${wetonSyncHtml}
-    </div>
-  `;
+  return '<div class="card">' +
+    '<div class="card-title">&#2949; Hasil Pemecahan Nama: ' + nama + '</div>' +
+    '<p style="font-size:0.81rem; color:#96a2b6;">Dipecah menjadi <strong>' + list.length + ' suku kata aksara Jawa</strong> &bull; Per kata: ' + wordArr.join(' | ') + '</p>' +
+    '<div class="aksara-grid">' + pillsHtml + '</div>' +
+    '<div class="flex-row stat-wrap">' +
+      '<div class="col-2"><div class="stat-box"><div class="lbl">Neptu Carakan</div><div class="val">' + totalCarakan + '</div></div></div>' +
+      '<div class="col-2"><div class="stat-box"><div class="lbl">Neptu Centhini</div><div class="val">' + totalCenthini + '</div></div></div>' +
+      '<div class="col-2"><div class="stat-box"><div class="lbl">Neptu Lajur 5</div><div class="val">' + totalKolom + '</div></div></div>' +
+      '<div class="col-2"><div class="stat-box"><div class="lbl">Sabda Guru</div><div class="val">' + totalSabdaGuru + '</div></div></div>' +
+    '</div>' +
+    '<div class="method-item">' +
+      '<span class="tag ' + makna5.status + '">Metode 1 (Urutan Carakan 1–20 &divide; 5): ' + makna5.nama + '</span>' +
+      '<p style="font-size:0.83rem;">' + makna5.desc + '</p>' +
+      '<div class="formula-box"><strong>Cara Hitung:</strong> ' + carakanSteps.join(' + ') + ' = <strong>' + totalCarakan + '</strong> &divide; 5 = ' + Math.floor(totalCarakan / 5) + ' sisa <strong>' + sisa5Carakan + ' (' + makna5.nama + ')</strong>.</div>' +
+    '</div>' +
+    '<div class="method-item">' +
+      '<span class="tag ' + makna7Centhini.status + '">Metode 2 (Serat Centhini &divide; 7): ' + makna7Centhini.nama + '</span>' +
+      '<p style="font-size:0.83rem;">' + makna7Centhini.desc + '</p>' +
+      '<div class="formula-box"><strong>Cara Hitung:</strong> ' + centhiniSteps.join(' + ') + ' = <strong>' + totalCenthini + '</strong> &divide; 7 = ' + Math.floor(totalCenthini / 7) + ' sisa <strong>' + sisa7Centhini + ' (' + makna7Centhini.nama + ')</strong>.</div>' +
+    '</div>' +
+    '<div class="method-item">' +
+      '<span class="tag ' + makna5Kolom.status + '">Metode 3 (Lajur Adammakna 1–5 &divide; 5): ' + makna5Kolom.nama + '</span>' +
+      '<p style="font-size:0.83rem;">' + makna5Kolom.desc + '</p>' +
+      '<div class="formula-box"><strong>Cara Hitung:</strong> ' + kolomSteps.join(' + ') + ' = <strong>' + totalKolom + '</strong> &divide; 5 = ' + Math.floor(totalKolom / 5) + ' sisa <strong>' + sisa5Kolom + ' (' + makna5Kolom.nama + ')</strong>.</div>' +
+    '</div>' +
+    '<div class="method-item">' +
+      '<span class="tag ' + makna4Sabda.status + '">Metode 4 (Primbon Sabda Guru + Sandhangan &divide; 4): ' + makna4Sabda.nama + '</span>' +
+      '<p style="font-size:0.83rem;">' + makna4Sabda.desc + '</p>' +
+      '<div class="formula-box"><strong>Cara Hitung:</strong> Carakan + Sandhangan Vokal (a=0, i=1, u=2, e=3, o=4) = <strong>' + totalSabdaGuru + '</strong> &divide; 4 sisa <strong>' + sisa4Sabda + ' (' + makna4Sabda.nama + ')</strong>.</div>' +
+    '</div>' +
+    wetonSyncHtml +
+  '</div>';
 }
 
 function prosesHanacaraka() {
-  const nama1 = document.getElementById('h-nama').value.trim();
-  const nama2 = document.getElementById('h-nama2').value.trim();
-  const tgl = document.getElementById('h-tgl').value;
-  const hitungSigeg = document.getElementById('h-sigeg').checked;
+  var nama1 = document.getElementById('h-nama').value.replace(/^\s+|\s+$/g, '');
+  var nama2 = document.getElementById('h-nama2').value.replace(/^\s+|\s+$/g, '');
+  var tgl = document.getElementById('h-tgl').value;
+  var hitungSigeg = document.getElementById('h-sigeg').checked;
 
-  let html = '';
+  var html = '';
   if (nama1) html += analisisSatuNama(nama1, tgl, hitungSigeg);
   if (nama2) html += analisisSatuNama(nama2, tgl, hitungSigeg);
   document.getElementById('hasil-nama').innerHTML = html;
 }
 
 function prosesJodoh() {
-  const n1 = document.getElementById('j-nama1').value.trim() || 'Pihak 1';
-  const n2 = document.getElementById('j-nama2').value.trim() || 'Pihak 2';
-  const t1 = document.getElementById('j-tgl1').value;
-  const t2 = document.getElementById('j-tgl2').value;
+  var n1 = document.getElementById('j-nama1').value.replace(/^\s+|\s+$/g, '') || 'Pihak 1';
+  var n2 = document.getElementById('j-nama2').value.replace(/^\s+|\s+$/g, '') || 'Pihak 2';
+  var t1 = document.getElementById('j-tgl1').value;
+  var t2 = document.getElementById('j-tgl2').value;
   if (!t1 || !t2) return;
 
-  const w1 = hitungWeton(t1);
-  const w2 = hitungWeton(t2);
-  const totalNeptu = w1.neptu + w2.neptu;
-  const totalDino = w1.hari.neptu + w2.hari.neptu;
+  var w1 = hitungWeton(t1);
+  var w2 = hitungWeton(t2);
+  var totalNeptu = w1.neptu + w2.neptu;
+  var totalDino = w1.hari.neptu + w2.hari.neptu;
 
-  const sisa8 = totalNeptu % 8 === 0 ? 8 : totalNeptu % 8;
-  const hasil8 = {
+  var sisa8 = totalNeptu % 8 === 0 ? 8 : totalNeptu % 8;
+  var map8 = {
     1: { nama: 'PEGAT', status: 'tag-bad', desc: 'Sering menemui masalah ekonomi, perbedaan prinsip, atau godaan pihak ketiga. Perlu kesabaran ekstra dan selamatan.' },
     2: { nama: 'RATU', status: 'tag-good', desc: 'Sangat serasi, disegani masyarakat, harmonis dan berwibawa dalam berumah tangga.' },
     3: { nama: 'JODOH', status: 'tag-good', desc: 'Cocok lahir batin, saling menerima kelebihan dan kekurangan, rukun hingga tua.' },
@@ -1163,198 +1484,187 @@ function prosesJodoh() {
     6: { nama: 'PADU', status: 'tag-warn', desc: 'Sering terjadi perdebatan mulut karena hal kecil, tetapi tidak sampai merusak ikatan rumah tangga.' },
     7: { nama: 'SUJANAN', status: 'tag-bad', desc: 'Rawan pertengkaran akibat rasa cemburu atau curiga berlebihan.' },
     8: { nama: 'PESTHI', status: 'tag-good', desc: 'Rumah tangga rukun, tenteram, damai, dan langgeng sampai akhir hayat.' }
-  }[sisa8];
+  };
+  var hasil8 = map8[sisa8];
 
-  const sisa5 = totalNeptu % 5 === 0 ? 5 : totalNeptu % 5;
-  const hasil5 = {
+  var sisa5 = totalNeptu % 5 === 0 ? 5 : totalNeptu % 5;
+  var map5 = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Murah rezeki, hidup berkecukupan dan harmonis.' },
     2: { nama: 'LUNGGUH', status: 'tag-good', desc: 'Mendapat kedudukan, derajat, dan kehormatan di masyarakat.' },
     3: { nama: 'GEDHONG', status: 'tag-good', desc: 'Berpotensi meraih kemakmuran harta dan kecukupan materi.' },
     4: { nama: 'LARA', status: 'tag-warn', desc: 'Sering mendapat ujian kesehatan atau kesedihan batin; perlu tirakat.' },
     5: { nama: 'PATI', status: 'tag-bad', desc: 'Banyak rintangan berat (mati rezekinya/ujian batin); wajib disiasati dengan pemilihan hari akad yang tepat.' }
-  }[sisa5];
+  };
+  var hasil5 = map5[sisa5];
 
-  const sisa7 = totalNeptu % 7 === 0 ? 7 : totalNeptu % 7;
-  const hasil7 = PANCASUDA[sisa7];
+  var sisa7 = totalNeptu % 7 === 0 ? 7 : totalNeptu % 7;
+  var hasil7 = PANCASUDA[sisa7];
 
-  const sisa4 = totalDino % 4 === 0 ? 4 : totalDino % 4;
-  const hasil4 = {
+  var sisa4 = totalDino % 4 === 0 ? 4 : totalDino % 4;
+  var map4 = {
     1: { nama: 'GENTO', desc: 'Ujian dalam hal keturunan atau cobaan keluarga di awal.' },
     2: { nama: 'GEMBILI', desc: 'Banyak keturunan dan rezeki mengalir melalui anak.' },
     3: { nama: 'SRI', desc: 'Makmur sandang pangan dan rukun.' },
     4: { nama: 'PUNGGEL', desc: 'Salah satu pasangan berpotensi mendahului atau mengalami perpisahan ujian.' }
-  }[sisa4];
+  };
+  var hasil4 = map4[sisa4];
 
-  const isGehing = (w1.pasaran.nama === 'Wage' && w2.pasaran.nama === 'Pahing') || (w1.pasaran.nama === 'Pahing' && w2.pasaran.nama === 'Wage');
+  var isGehing = (w1.pasaran.nama === 'Wage' && w2.pasaran.nama === 'Pahing') || (w1.pasaran.nama === 'Pahing' && w2.pasaran.nama === 'Wage');
 
-  document.getElementById('hasil-jodoh').innerHTML = `
-    <div class="card">
-      <div class="card-title">&#9829; Hasil Analisis Jodoh Lengkap</div>
-      <div class="row-2">
-        <div class="stat-box"><div class="lbl">${n1}</div><div class="val">${w1.weton} (${w1.neptu})</div></div>
-        <div class="stat-box"><div class="lbl">${n2}</div><div class="val">${w2.weton} (${w2.neptu})</div></div>
-      </div>
-      <div class="formula-box">
-        <strong>Dasar Penjumlahan:</strong><br>
-        &bull; Total Neptu Gabungan = ${w1.neptu} + ${w2.neptu} = <strong>${totalNeptu}</strong><br>
-        &bull; Total Neptu Hari Saja = ${w1.hari.neptu} + ${w2.hari.neptu} = <strong>${totalDino}</strong>
-      </div>
-
-      ${isGehing ? `<div class="method-item"><span class="tag tag-bad">Peringatan Adammakna: Pasaran Gehing (Wage &amp; Pahing)</span><p style="font-size:0.83rem;">Pertemuan pasaran Wage dan Pahing dalam Kitab Adammakna disebut <em>Gehing</em>. Disarankan melakukan ruwatan/tebusan adat (seperti selamatan buceng/tumpeng) sebelum pernikahan.</p></div>` : ''}
-
-      <div class="method-item">
-        <span class="tag ${hasil8.status}">Metode 1 (Betaljemur Adammakna &divide; 8): ${hasil8.nama}</span>
-        <p style="font-size:0.84rem;">${hasil8.desc}</p>
-        <div class="formula-box"><strong>Cara Hitung:</strong> ${totalNeptu} &divide; 8 = ${Math.floor(totalNeptu/8)} sisa <strong>${sisa8} (${hasil8.nama})</strong>.</div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag ${hasil5.status}">Metode 2 (Primbon Pakuwon &divide; 5): ${hasil5.nama}</span>
-        <p style="font-size:0.84rem;">${hasil5.desc}</p>
-        <div class="formula-box"><strong>Cara Hitung:</strong> ${totalNeptu} &divide; 5 = ${Math.floor(totalNeptu/5)} sisa <strong>${sisa5} (${hasil5.nama})</strong>.</div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-good">Metode 3 (Pancasuda Jodoh &divide; 7): ${hasil7.nama}</span>
-        <p style="font-size:0.84rem;">${hasil7.desc}</p>
-        <div class="formula-box"><strong>Cara Hitung:</strong> ${totalNeptu} &divide; 7 = ${Math.floor(totalNeptu/7)} sisa <strong>${sisa7} (${hasil7.nama})</strong>.</div>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-warn">Metode 4 (Serat Centhini Naktu Dino &divide; 4): ${hasil4.nama}</span>
-        <p style="font-size:0.84rem;">${hasil4.desc}</p>
-        <div class="formula-box"><strong>Cara Hitung:</strong> Neptu Hari (${w1.hari.neptu} + ${w2.hari.neptu} = ${totalDino}) &divide; 4 sisa <strong>${sisa4} (${hasil4.nama})</strong>.</div>
-      </div>
-    </div>
-  `;
+  document.getElementById('hasil-jodoh').innerHTML =
+    '<div class="card">' +
+      '<div class="card-title">&#9829; Hasil Analisis Jodoh Lengkap</div>' +
+      '<div class="flex-row stat-wrap">' +
+        '<div class="col-2"><div class="stat-box"><div class="lbl">' + n1 + '</div><div class="val">' + w1.weton + ' (' + w1.neptu + ')</div></div></div>' +
+        '<div class="col-2"><div class="stat-box"><div class="lbl">' + n2 + '</div><div class="val">' + w2.weton + ' (' + w2.neptu + ')</div></div></div>' +
+      '</div>' +
+      '<div class="formula-box">' +
+        '<strong>Dasar Penjumlahan:</strong><br>' +
+        '&bull; Total Neptu Gabungan = ' + w1.neptu + ' + ' + w2.neptu + ' = <strong>' + totalNeptu + '</strong><br>' +
+        '&bull; Total Neptu Hari Saja = ' + w1.hari.neptu + ' + ' + w2.hari.neptu + ' = <strong>' + totalDino + '</strong>' +
+      '</div>' +
+      (isGehing ? '<div class="method-item"><span class="tag tag-bad">Peringatan Adammakna: Pasaran Gehing (Wage &amp; Pahing)</span><p style="font-size:0.82rem;">Pertemuan pasaran Wage dan Pahing dalam Kitab Adammakna disebut <em>Gehing</em>. Disarankan melakukan ruwatan/tebusan adat (seperti selamatan buceng/tumpeng) sebelum pernikahan.</p></div>' : '') +
+      '<div class="method-item">' +
+        '<span class="tag ' + hasil8.status + '">Metode 1 (Betaljemur Adammakna &divide; 8): ' + hasil8.nama + '</span>' +
+        '<p style="font-size:0.83rem;">' + hasil8.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung:</strong> ' + totalNeptu + ' &divide; 8 = ' + Math.floor(totalNeptu / 8) + ' sisa <strong>' + sisa8 + ' (' + hasil8.nama + ')</strong>.</div>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag ' + hasil5.status + '">Metode 2 (Primbon Pakuwon &divide; 5): ' + hasil5.nama + '</span>' +
+        '<p style="font-size:0.83rem;">' + hasil5.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung:</strong> ' + totalNeptu + ' &divide; 5 = ' + Math.floor(totalNeptu / 5) + ' sisa <strong>' + sisa5 + ' (' + hasil5.nama + ')</strong>.</div>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-good">Metode 3 (Pancasuda Jodoh &divide; 7): ' + hasil7.nama + '</span>' +
+        '<p style="font-size:0.83rem;">' + hasil7.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung:</strong> ' + totalNeptu + ' &divide; 7 = ' + Math.floor(totalNeptu / 7) + ' sisa <strong>' + sisa7 + ' (' + hasil7.nama + ')</strong>.</div>' +
+      '</div>' +
+      '<div class="method-item">' +
+        '<span class="tag tag-warn">Metode 4 (Serat Centhini Naktu Dino &divide; 4): ' + hasil4.nama + '</span>' +
+        '<p style="font-size:0.83rem;">' + hasil4.desc + '</p>' +
+        '<div class="formula-box"><strong>Cara Hitung:</strong> Neptu Hari (' + w1.hari.neptu + ' + ' + w2.hari.neptu + ' = ' + totalDino + ') &divide; 4 sisa <strong>' + sisa4 + ' (' + hasil4.nama + ')</strong>.</div>' +
+      '</div>' +
+    '</div>';
 }
 
 function prosesRezeki() {
-  const tgl = document.getElementById('r-tgl').value;
-  const usia = parseInt(document.getElementById('r-usia').value || '0', 10);
+  var tgl = document.getElementById('r-tgl').value;
+  var usia = parseInt(document.getElementById('r-usia').value || '0', 10);
   if (!tgl) return;
 
-  const w = hitungWeton(tgl);
-  const baris = PAL_SRIGATI[w.neptu] || PAL_SRIGATI[12];
-  const periodeIdx = Math.floor(usia / 6) % 12;
-  const skorSekarang = baris[periodeIdx];
+  var w = hitungWeton(tgl);
+  var baris = PAL_SRIGATI[w.neptu] || PAL_SRIGATI[12];
+  var periodeIdx = Math.floor(usia / 6) % 12;
+  var skorSekarang = baris[periodeIdx];
 
-  const ketSkor = {
+  var mapSkor = {
     1: { label: 'Skor 1 (Prihatin / Paceklik)', status: 'tag-bad', desc: 'Fase ujian kesabaran dan penataan ulang fondasi hidup; hindari spekulasi besar.' },
     2: { label: 'Skor 2 (Cukup / Merintis)', status: 'tag-warn', desc: 'Rezeki mengalir secukupnya untuk kebutuhan pokok; fokus membangun keterampilan dan relasi.' },
     4: { label: 'Skor 4 (Mapan / Meningkat)', status: 'tag-good', desc: 'Pintu rezeki mulai terbuka lebar, usaha membuahkan hasil nyata.' },
     5: { label: 'Skor 5 (Puncak Kejayaan / Gemah Ripah)', status: 'tag-good', desc: 'Fase keemasan rezeki, keberuntungan, dan derajat hidup dalam siklus Pal Srigati.' }
-  }[skorSekarang];
+  };
+  var ketSkor = mapSkor[skorSekarang];
 
-  let barsHtml = '';
-  for (let i = 0; i < 12; i++) {
-    const uAwal = i * 6;
-    const uAkhir = uAwal + 5;
-    const val = baris[i];
-    const pct = (val / 5) * 100;
-    const activeStyle = i === periodeIdx ? 'border:1px solid var(--gold); padding:4px; border-radius:6px; background:var(--gold-soft);' : '';
-    barsHtml += `
-      <div class="bar-row" style="${activeStyle}">
-        <div class="bar-age">${uAwal}-${uAkhir} th</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="bar-val">${val}/5</div>
-      </div>
-    `;
+  var barsHtml = '';
+  for (var i = 0; i < 12; i++) {
+    var uAwal = i * 6;
+    var uAkhir = uAwal + 5;
+    var val = baris[i];
+    var pct = (val / 5) * 100;
+    var activeStyle = i === periodeIdx ? 'border:1px solid #d4af37; padding:4px; border-radius:8px; background:rgba(212,175,55,0.12);' : '';
+    barsHtml +=
+      '<div class="bar-row" style="' + activeStyle + '">' +
+        '<div class="bar-age">' + uAwal + '-' + uAkhir + ' th</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="bar-val">' + val + '/5</div>' +
+      '</div>';
   }
 
-  document.getElementById('hasil-rezeki').innerHTML = `
-    <div class="card">
-      <div class="card-title">&#9733; Tabel Pal Srigati: ${w.weton} (Neptu ${w.neptu})</div>
-      <span class="tag ${ketSkor.status}">Usia ${usia} Th &rarr; ${ketSkor.label}</span>
-      <p style="font-size:0.84rem; margin-bottom:10px;">${ketSkor.desc}</p>
-
-      <div class="formula-box" style="margin-bottom:12px;">
-        <strong>Cara Hitung Pal Srigati (Kitab Betaljemur Adammakna):</strong><br>
-        1. Hitung Neptu kelahiran: <strong>${w.weton} = ${w.neptu}</strong>.<br>
-        2. Bagi usia saat ini (${usia} tahun) ke dalam siklus 6 tahunan: Periode ke-<strong>${(Math.floor(usia/6)%12)+1}</strong> (rentang ${(Math.floor(usia/6)*6)}–${(Math.floor(usia/6)*6)+5} tahun).<br>
-        3. Cocokkan baris Neptu ${w.neptu} pada tabel Pal Srigati &rarr; Nilai rezeki = <strong>${skorSekarang} dari 5</strong>.
-      </div>
-
-      ${barsHtml}
-    </div>
-  `;
+  document.getElementById('hasil-rezeki').innerHTML =
+    '<div class="card">' +
+      '<div class="card-title">&#9733; Tabel Pal Srigati: ' + w.weton + ' (Neptu ' + w.neptu + ')</div>' +
+      '<span class="tag ' + ketSkor.status + '">Usia ' + usia + ' Th &rarr; ' + ketSkor.label + '</span>' +
+      '<p style="font-size:0.83rem; margin-bottom:10px;">' + ketSkor.desc + '</p>' +
+      '<div class="formula-box" style="margin-bottom:12px;">' +
+        '<strong>Cara Hitung Pal Srigati (Kitab Betaljemur Adammakna):</strong><br>' +
+        '1. Hitung Neptu kelahiran: <strong>' + w.weton + ' = ' + w.neptu + '</strong>.<br>' +
+        '2. Bagi usia saat ini (' + usia + ' tahun) ke dalam siklus 6 tahunan: Periode ke-<strong>' + ((Math.floor(usia / 6) % 12) + 1) + '</strong> (rentang ' + (Math.floor(usia / 6) * 6) + '–' + ((Math.floor(usia / 6) * 6) + 5) + ' tahun).<br>' +
+        '3. Cocokkan baris Neptu ' + w.neptu + ' pada tabel Pal Srigati &rarr; Nilai rezeki = <strong>' + skorSekarang + ' dari 5</strong>.' +
+      '</div>' +
+      barsHtml +
+    '</div>';
 }
 
 function prosesNaas() {
-  const tgl = document.getElementById('n-tgl').value;
-  const target = document.getElementById('n-target').value;
+  var tgl = document.getElementById('n-tgl').value;
+  var target = document.getElementById('n-target').value;
   if (!tgl) return;
 
-  const w = hitungWeton(tgl);
+  var w = hitungWeton(tgl);
 
-  const naasHariIdx = (w.hariIdx + 3) % 7;
-  const naasPasaranIdx = (w.pasaranIdx + 3) % 5;
-  const dinoNaas = `${HARI[naasHariIdx].nama} ${PASARAN[naasPasaranIdx].nama}`;
+  var naasHariIdx = (w.hariIdx + 3) % 7;
+  var naasPasaranIdx = (w.pasaranIdx + 3) % 5;
+  var dinoNaas = HARI[naasHariIdx].nama + ' ' + PASARAN[naasPasaranIdx].nama;
 
-  const wasHariIdx = (w.hariIdx + w.neptu - 1) % 7;
-  const wasPasaranIdx = (w.pasaranIdx + w.neptu - 1) % 5;
-  const wasGede = `${HARI[wasHariIdx].nama} ${PASARAN[wasPasaranIdx].nama}`;
+  var wasHariIdx = (w.hariIdx + w.neptu - 1) % 7;
+  var wasPasaranIdx = (w.pasaranIdx + w.neptu - 1) % 5;
+  var wasGede = HARI[wasHariIdx].nama + ' ' + PASARAN[wasPasaranIdx].nama;
 
-  const pungkurHariIdx = (w.hariIdx + 4) % 7;
-  const pungkurPasaranIdx = (w.pasaranIdx + 4) % 5;
-  const naasPungkur = `${HARI[pungkurHariIdx].nama} ${PASARAN[pungkurPasaranIdx].nama}`;
+  var pungkurHariIdx = (w.hariIdx + 4) % 7;
+  var pungkurPasaranIdx = (w.pasaranIdx + 4) % 5;
+  var naasPungkur = HARI[pungkurHariIdx].nama + ' ' + PASARAN[pungkurPasaranIdx].nama;
 
-  let targetHtml = '';
+  var targetHtml = '';
   if (target) {
-    const wt = hitungWeton(target);
-    const bentrok = [];
+    var wt = hitungWeton(target);
+    var bentrok = [];
     if (wt.weton === dinoNaas) bentrok.push('Jatuh tepat pada DINO NAAS (Geblag) pribadi!');
     if (wt.weton === wasGede) bentrok.push('Jatuh tepat pada WAS GEDE (Naas Ageng) pribadi!');
     if (wt.weton === naasPungkur) bentrok.push('Jatuh pada NAAS PUNGKURAN pribadi!');
     if (wt.weton === w.weton) bentrok.push('Bertepatan dengan hari Weton kelahiran (baik untuk tirakat/puasa, kurang baik untuk hajatan pesta).');
 
-    const gabungTarget = (w.neptu + wt.neptu) % 5 === 0 ? 5 : (w.neptu + wt.neptu) % 5;
-    const nama5 = ['','SRI (Sangat Baik - Rezeki)','LUNGGUH (Baik - Derajat)','GEDHONG (Baik - Kemakmuran)','LARA (Kurang Baik - Hambatan)','PATI (Pantangan - Sengkala)'][gabungTarget];
+    var gabungTarget = (w.neptu + wt.neptu) % 5 === 0 ? 5 : (w.neptu + wt.neptu) % 5;
+    var nama5Arr = ['', 'SRI (Sangat Baik - Rezeki)', 'LUNGGUH (Baik - Derajat)', 'GEDHONG (Baik - Kemakmuran)', 'LARA (Kurang Baik - Hambatan)', 'PATI (Pantangan - Sengkala)'];
 
-    targetHtml = `
-      <div class="method-item">
-        <span class="tag ${bentrok.length > 0 || gabungTarget >= 4 ? 'tag-bad' : 'tag-good'}">Analisis Tanggal Target: ${wt.tglIndo} (${wt.weton})</span>
-        <p style="font-size:0.84rem;">
-          &bull; <strong>Hitungan Neptu Gabungan (${w.neptu} + ${wt.neptu} = ${w.neptu + wt.neptu}) &divide; 5:</strong> Jatuh pada <strong>${nama5}</strong>.<br>
-          &bull; <strong>Status Pantangan Pribadi:</strong> ${bentrok.length > 0 ? bentrok.join(' ') : 'Aman, tidak bentrok dengan Dino Naas maupun Was Gede pribadi.'}
-        </p>
-      </div>
-    `;
+    targetHtml =
+      '<div class="method-item">' +
+        '<span class="tag ' + (bentrok.length > 0 || gabungTarget >= 4 ? 'tag-bad' : 'tag-good') + '">Analisis Tanggal Target: ' + wt.tglIndo + ' (' + wt.weton + ')</span>' +
+        '<p style="font-size:0.83rem;">' +
+          '&bull; <strong>Hitungan Neptu Gabungan (' + w.neptu + ' + ' + wt.neptu + ' = ' + (w.neptu + wt.neptu) + ') &divide; 5:</strong> Jatuh pada <strong>' + nama5Arr[gabungTarget] + '</strong>.<br>' +
+          '&bull; <strong>Status Pantangan Pribadi:</strong> ' + (bentrok.length > 0 ? bentrok.join(' ') : 'Aman, tidak bentrok dengan Dino Naas maupun Was Gede pribadi.') +
+        '</p>' +
+      '</div>';
   }
 
-  document.getElementById('hasil-naas').innerHTML = `
-    <div class="card">
-      <div class="card-title">&#9888; Daftar Hari Naas Pribadi (${w.weton})</div>
-      <div class="stat-grid">
-        <div class="stat-box"><div class="lbl">Dino Naas</div><div class="val" style="color:var(--crimson);">${dinoNaas}</div></div>
-        <div class="stat-box"><div class="lbl">Was Gede</div><div class="val" style="color:var(--amber);">${wasGede}</div></div>
-        <div class="stat-box"><div class="lbl">Naas Pungkur</div><div class="val" style="color:var(--crimson);">${naasPungkur}</div></div>
-      </div>
-
-      <div class="formula-box">
-        <strong>Cara Menghitung Hari Naas (Betaljemur Adammakna):</strong><br>
-        1. <strong>Dino Naas (Geblag):</strong> Hitung 4 hari dari <em>${w.weton}</em> &rarr; Hari ke-4 adalah <strong>${dinoNaas}</strong>.<br>
-        2. <strong>Was Gede (Naas Ageng):</strong> Hitung maju sebanyak jumlah Neptu (<strong>${w.neptu}</strong> hari) mulai dari <em>${w.weton}</em> &rarr; Jatuh pada <strong>${wasGede}</strong>.<br>
-        3. <strong>Naas Pungkuran:</strong> Hitung 5 hari dari <em>${w.weton}</em> &rarr; Jatuh pada <strong>${naasPungkur}</strong>.
-      </div>
-
-      ${targetHtml}
-
-      <div class="method-item">
-        <span class="tag tag-good">Solusi Tolak Bala: Puasa Apit Weton &amp; Laku Brahmacari</span>
-        <p style="font-size:0.83rem;">
-          Untuk meredam energi sengkala pada hari naas, lakukan <strong>Puasa Apit Weton</strong> selama 3 hari berturut-turut (H-1 sebelum <strong>${w.weton}</strong>, hari H <strong>${w.weton}</strong>, dan H+1 sesudahnya) disertai penjagaan energi vital (<em>Laku Brahmacari / NoFap</em>) agar wadah batin tetap penuh dan doa semakin tajam.
-        </p>
-      </div>
-    </div>
-  `;
+  document.getElementById('hasil-naas').innerHTML =
+    '<div class="card">' +
+      '<div class="card-title">&#9888; Daftar Hari Naas Pribadi (' + w.weton + ')</div>' +
+      '<div class="flex-row stat-wrap">' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Dino Naas</div><div class="val" style="color:#ff6b5b;">' + dinoNaas + '</div></div></div>' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Was Gede</div><div class="val" style="color:#ffb338;">' + wasGede + '</div></div></div>' +
+        '<div class="col-3"><div class="stat-box"><div class="lbl">Naas Pungkur</div><div class="val" style="color:#ff6b5b;">' + naasPungkur + '</div></div></div>' +
+      '</div>' +
+      '<div class="formula-box">' +
+        '<strong>Cara Menghitung Hari Naas (Betaljemur Adammakna):</strong><br>' +
+        '1. <strong>Dino Naas (Geblag):</strong> Hitung 4 hari dari <em>' + w.weton + '</em> &rarr; Hari ke-4 adalah <strong>' + dinoNaas + '</strong>.<br>' +
+        '2. <strong>Was Gede (Naas Ageng):</strong> Hitung maju sebanyak jumlah Neptu (<strong>' + w.neptu + '</strong> hari) mulai dari <em>' + w.weton + '</em> &rarr; Jatuh pada <strong>' + wasGede + '</strong>.<br>' +
+        '3. <strong>Naas Pungkuran:</strong> Hitung 5 hari dari <em>' + w.weton + '</em> &rarr; Jatuh pada <strong>' + naasPungkur + '</strong>.' +
+      '</div>' +
+      targetHtml +
+      '<div class="method-item">' +
+        '<span class="tag tag-good">Solusi Tolak Bala: Puasa Apit Weton &amp; Laku Brahmacari</span>' +
+        '<p style="font-size:0.82rem;">' +
+          'Untuk meredam energi sengkala pada hari naas, lakukan <strong>Puasa Apit Weton</strong> selama 3 hari berturut-turut (H-1 sebelum <strong>' + w.weton + '</strong>, hari H <strong>' + w.weton + '</strong>, dan H+1 sesudahnya) disertai penjagaan energi vital (<em>Laku Brahmacari / NoFap</em>) agar wadah batin tetap penuh dan doa semakin tajam.' +
+        '</p>' +
+      '</div>' +
+    '</div>';
 }
 
 // ==========================================
 // MESIN TIRAKAT NOFAP, KUAT DOA & SABDO DADI
 // ==========================================
 function getNofapState() {
-  const raw = localStorage.getItem('dream_nofap_v1');
+  var raw = localStorage.getItem('dream_nofap_v1');
   if (!raw) {
     return { startTime: null, bestSeconds: 0, checkins: [] };
   }
@@ -1370,38 +1680,42 @@ function saveNofapState(state) {
 }
 
 function getLocalDateStr() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  var now = new Date();
+  return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
 }
 
 function mulaiNofap() {
-  const st = getNofapState();
+  var st = getNofapState();
   st.startTime = Date.now();
   saveNofapState(st);
   updateNofapUI();
+  showToast('Penghitung Laku Brahmacari dimulai!');
 }
 
 function aturManualNofap() {
-  const val = document.getElementById('nf-manual-start').value;
-  if (!val) return;
-  const ts = new Date(val).getTime();
-  if (isNaN(ts) || ts > Date.now()) {
-    alert('Waktu mulai tidak boleh melebihi waktu saat ini.');
+  var val = document.getElementById('nf-manual-date').value;
+  if (!val) {
+    showToast('Pilih tanggal mulai terlebih dahulu');
     return;
   }
-  const st = getNofapState();
+  var parts = val.split('-');
+  var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 0, 0, 0);
+  var ts = dt.getTime();
+  if (isNaN(ts) || ts > Date.now()) {
+    showToast('Tanggal tidak boleh melebihi hari ini');
+    return;
+  }
+  var st = getNofapState();
   st.startTime = ts;
   saveNofapState(st);
   updateNofapUI();
+  showToast('Tanggal mulai berhasil diperbarui');
 }
 
 function resetNofap() {
-  const st = getNofapState();
+  var st = getNofapState();
   if (st.startTime) {
-    const elapsed = Math.floor((Date.now() - st.startTime) / 1000);
+    var elapsed = Math.floor((Date.now() - st.startTime) / 1000);
     if (elapsed > (st.bestSeconds || 0)) {
       st.bestSeconds = elapsed;
     }
@@ -1409,22 +1723,30 @@ function resetNofap() {
   st.startTime = Date.now();
   saveNofapState(st);
   updateNofapUI();
+  showToast('Siklus di-reset. Bangkit lebih kuat!');
 }
 
 function checkinNofap() {
-  const st = getNofapState();
+  var st = getNofapState();
   if (!st.startTime) {
     st.startTime = Date.now();
   }
-  const today = getLocalDateStr();
-  const mood = document.getElementById('nf-mood').value;
-  const note = document.getElementById('nf-note').value.trim();
-  const elapsedDays = Math.floor((Date.now() - st.startTime) / 86400000);
+  var today = getLocalDateStr();
+  var mood = document.getElementById('nf-mood').value;
+  var note = document.getElementById('nf-note').value.replace(/^\s+|\s+$/g, '');
+  var elapsedDays = Math.floor((Date.now() - st.startTime) / 86400000);
 
-  const existingIdx = st.checkins.findIndex(c => c.date === today);
-  const entry = {
+  var existingIdx = -1;
+  for (var i = 0; i < st.checkins.length; i++) {
+    if (st.checkins[i].date === today) {
+      existingIdx = i;
+      break;
+    }
+  }
+
+  var entry = {
     date: today,
-    mood,
+    mood: mood,
     note: note || 'Menjaga wadah batin & lisan.',
     dayCount: elapsedDays
   };
@@ -1438,58 +1760,29 @@ function checkinNofap() {
   saveNofapState(st);
   document.getElementById('nf-note').value = '';
   updateNofapUI();
+  showToast('Check-in harian tersimpan!');
 }
 
 function getSabdoDadiLevel(days) {
   if (days < 3) {
-    return {
-      title: 'Tingkat 1: Nata Pintu Rasa (0–3 Hari)',
-      cls: 'tag-warn',
-      nextTarget: 3,
-      prevTarget: 0,
-      power: Math.min(25, 10 + days * 5)
-    };
+    return { title: 'Tingkat 1: Nata Pintu Rasa (0–3 Hari)', cls: 'tag-warn', nextTarget: 3, prevTarget: 0, power: Math.min(25, 10 + days * 5) };
   }
   if (days < 9) {
-    return {
-      title: 'Tingkat 2: Pemadatan Daya Prana (3–9 Hari)',
-      cls: 'tag-warn',
-      nextTarget: 9,
-      prevTarget: 3,
-      power: Math.min(50, 25 + Math.floor(((days - 3) / 6) * 25))
-    };
+    return { title: 'Tingkat 2: Pemadatan Daya Prana (3–9 Hari)', cls: 'tag-warn', nextTarget: 9, prevTarget: 3, power: Math.min(50, 25 + Math.floor(((days - 3) / 6) * 25)) };
   }
   if (days < 21) {
-    return {
-      title: 'Tingkat 3: Bening Wadah Batin (9–21 Hari)',
-      cls: 'tag-good',
-      nextTarget: 21,
-      prevTarget: 9,
-      power: Math.min(75, 50 + Math.floor(((days - 9) / 12) * 25))
-    };
+    return { title: 'Tingkat 3: Bening Wadah Batin (9–21 Hari)', cls: 'tag-good', nextTarget: 21, prevTarget: 9, power: Math.min(75, 50 + Math.floor(((days - 9) / 12) * 25)) };
   }
   if (days < 40) {
-    return {
-      title: 'Tingkat 4: Kuat Doa & Tajam Cipta (21–40 Hari)',
-      cls: 'tag-good',
-      nextTarget: 40,
-      prevTarget: 21,
-      power: Math.min(92, 75 + Math.floor(((days - 21) / 19) * 17))
-    };
+    return { title: 'Tingkat 4: Kuat Doa & Tajam Cipta (21–40 Hari)', cls: 'tag-good', nextTarget: 40, prevTarget: 21, power: Math.min(92, 75 + Math.floor(((days - 21) / 19) * 17)) };
   }
-  return {
-    title: 'Tingkat 5: Sabdo Dadi & Kewibawaan Batin (40+ Hari — Wajib Jaga Lisan)',
-    cls: 'tag-good',
-    nextTarget: 90,
-    prevTarget: 40,
-    power: Math.min(100, 92 + Math.floor(((days - 40) / 50) * 8))
-  };
+  return { title: 'Tingkat 5: Sabdo Dadi (40+ Hari — Wajib Jaga Lisan)', cls: 'tag-good', nextTarget: 90, prevTarget: 40, power: Math.min(100, 92 + Math.floor(((days - 40) / 50) * 8)) };
 }
 
 function updateNofapUI() {
-  const st = getNofapState();
-  const now = Date.now();
-  let elapsedSec = 0;
+  var st = getNofapState();
+  var now = Date.now();
+  var elapsedSec = 0;
 
   if (st.startTime && now >= st.startTime) {
     elapsedSec = Math.floor((now - st.startTime) / 1000);
@@ -1499,74 +1792,93 @@ function updateNofapUI() {
     }
   }
 
-  const days = Math.floor(elapsedSec / 86400);
-  const hours = Math.floor((elapsedSec % 86400) / 3600);
-  const mins = Math.floor((elapsedSec % 3600) / 60);
-  const secs = elapsedSec % 60;
+  var days = Math.floor(elapsedSec / 86400);
+  var hours = Math.floor((elapsedSec % 86400) / 3600);
+  var mins = Math.floor((elapsedSec % 3600) / 60);
+  var secs = elapsedSec % 60;
 
   document.getElementById('nf-days').textContent = days;
-  document.getElementById('nf-hours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('nf-mins').textContent = String(mins).padStart(2, '0');
-  document.getElementById('nf-secs').textContent = String(secs).padStart(2, '0');
+  document.getElementById('nf-hours').textContent = pad2(hours);
+  document.getElementById('nf-mins').textContent = pad2(mins);
+  document.getElementById('nf-secs').textContent = pad2(secs);
 
-  const bestDays = Math.floor((st.bestSeconds || 0) / 86400);
-  document.getElementById('nf-best').textContent = `${bestDays} Hr`;
-  document.getElementById('nf-total-ci').textContent = `${st.checkins.length}x`;
+  var bestDays = Math.floor((st.bestSeconds || 0) / 86400);
+  document.getElementById('nf-best').textContent = bestDays + ' Hr';
+  document.getElementById('nf-total-ci').textContent = st.checkins.length + 'x';
 
-  const lvl = getSabdoDadiLevel(days);
-  document.getElementById('nf-power').textContent = `${lvl.power}%`;
-  document.getElementById('nf-level-badge').innerHTML = `<span class="tag ${lvl.cls}">${lvl.title}</span>`;
+  var lvl = getSabdoDadiLevel(days);
+  document.getElementById('nf-power').textContent = lvl.power + '%';
+  document.getElementById('nf-level-badge').innerHTML = '<span class="tag ' + lvl.cls + '">' + lvl.title + '</span>';
 
-  const span = Math.max(1, lvl.nextTarget - lvl.prevTarget);
-  const prog = Math.min(100, Math.max(0, Math.round(((days - lvl.prevTarget) / span) * 100)));
-  document.getElementById('nf-prog-lbl').textContent = `${days}/${lvl.nextTarget} hr`;
-  document.getElementById('nf-prog-bar').style.width = `${prog}%`;
-  document.getElementById('nf-prog-pct').textContent = `${prog}%`;
+  var span = Math.max(1, lvl.nextTarget - lvl.prevTarget);
+  var prog = Math.min(100, Math.max(0, Math.round(((days - lvl.prevTarget) / span) * 100)));
+  document.getElementById('nf-prog-lbl').textContent = days + '/' + lvl.nextTarget + ' hr';
+  document.getElementById('nf-prog-bar').style.width = prog + '%';
+  document.getElementById('nf-prog-pct').textContent = prog + '%';
 
-  const today = getLocalDateStr();
-  const sudahCi = st.checkins.some(c => c.date === today);
+  var today = getLocalDateStr();
+  var sudahCi = false;
+  for (var i = 0; i < st.checkins.length; i++) {
+    if (st.checkins[i].date === today) { sudahCi = true; break; }
+  }
   document.getElementById('nf-ci-status').innerHTML = sudahCi
-    ? `<span class="tag tag-good">&#10003; Sudah Check-In Hari Ini (${today})</span>`
-    : `<span class="tag tag-warn">&#9679; Belum Check-In Hari Ini (${today})</span>`;
+    ? '<span class="tag tag-good">&#10003; Sudah Check-In Hari Ini (' + today + ')</span>'
+    : '<span class="tag tag-warn">&#9679; Belum Check-In Hari Ini (' + today + ')</span>';
 
-  const logEl = document.getElementById('nf-log-list');
+  var logEl = document.getElementById('nf-log-list');
   if (st.checkins.length === 0) {
-    logEl.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">Belum ada riwayat check-in harian. Klik tombol di atas untuk mulai mencatat.</p>`;
+    logEl.innerHTML = '<p style="font-size:0.79rem; color:#8f9bb0;">Belum ada riwayat check-in harian. Klik tombol di atas untuk mulai mencatat.</p>';
   } else {
-    logEl.innerHTML = st.checkins.slice(0, 14).map(c => `
-      <div class="log-item">
-        <div class="top"><span>${c.date} (Hari ke-${c.dayCount})</span><span>${c.mood}</span></div>
-        <div style="color:#d6dce5;">${c.note}</div>
-      </div>
-    `).join('');
+    var limit = Math.min(st.checkins.length, 14);
+    var logsHtml = '';
+    for (var j = 0; j < limit; j++) {
+      var c = st.checkins[j];
+      logsHtml +=
+        '<div class="log-item">' +
+          '<div class="top"><span>' + c.date + ' (Hari ke-' + c.dayCount + ')</span><span>' + c.mood + '</span></div>' +
+          '<div style="color:#d2dae6;">' + c.note + '</div>' +
+        '</div>';
+    }
+    logEl.innerHTML = logsHtml;
   }
 }
 
 function switchTab(id, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
+  var panels = document.querySelectorAll('.tab-panel');
+  for (var i = 0; i < panels.length; i++) {
+    panels[i].className = 'tab-panel';
+  }
+  var btns = document.querySelectorAll('nav.bottom-nav button');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].className = '';
+  }
+  document.getElementById('tab-' + id).className = 'tab-panel active';
+  btn.className = 'active';
 }
 
 function simpanProfil() {
-  const nama = document.getElementById('w-nama').value.trim();
-  const tgl = document.getElementById('w-tgl').value;
+  var nama = document.getElementById('w-nama').value.replace(/^\s+|\s+$/g, '');
+  var tgl = document.getElementById('w-tgl').value;
   if (!nama || !tgl) return;
-  const list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
-  const idx = list.findIndex(x => x.nama.toLowerCase() === nama.toLowerCase());
+  var list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
+  var idx = -1;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].nama.toLowerCase() === nama.toLowerCase()) { idx = i; break; }
+  }
   if (idx >= 0) list[idx].tgl = tgl;
-  else list.push({ nama, tgl });
+  else list.push({ nama: nama, tgl: tgl });
   localStorage.setItem('dream_profiles', JSON.stringify(list));
   renderProfiles();
+  showToast('Profil ' + nama + ' disimpan');
 }
 
 function hapusProfil(i, e) {
-  e.stopPropagation();
-  const list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
+  if (e && e.stopPropagation) e.stopPropagation();
+  var list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
   list.splice(i, 1);
   localStorage.setItem('dream_profiles', JSON.stringify(list));
   renderProfiles();
+  showToast('Profil dihapus');
 }
 
 function pakaiProfil(nama, tgl) {
@@ -1580,20 +1892,26 @@ function pakaiProfil(nama, tgl) {
   document.getElementById('n-tgl').value = tgl;
   prosesWeton();
   prosesHanacaraka();
+  showToast('Profil ' + nama + ' dimuat');
 }
 
 function renderProfiles() {
-  const list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
-  const el = document.getElementById('saved-list');
-  el.innerHTML = list.map((p, i) => `
-    <div class="chip" onclick="pakaiProfil('${p.nama.replace(/'/g, "\\'")}', '${p.tgl}')">
-      ${p.nama} (${p.tgl}) <span onclick="hapusProfil(${i}, event)">&times;</span>
-    </div>
-  `).join('');
+  var list = JSON.parse(localStorage.getItem('dream_profiles') || '[]');
+  var el = document.getElementById('saved-list');
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    var safeNama = p.nama.replace(/'/g, "\\'");
+    html += '<div class="chip" onclick="pakaiProfil(\'' + safeNama + '\', \'' + p.tgl + '\')">' +
+              p.nama + ' (' + p.tgl + ') <span onclick="hapusProfil(' + i + ', event)">&times;</span>' +
+            '</div>';
+  }
+  el.innerHTML = html;
 }
 
 // Inisialisasi awal
 document.getElementById('n-target').value = getLocalDateStr();
+document.getElementById('nf-manual-date').value = getLocalDateStr();
 renderProfiles();
 prosesWeton();
 prosesHanacaraka();
