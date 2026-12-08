@@ -93,17 +93,18 @@
     margin-bottom: 5px;
     margin-top: 10px;
   }
-  input, select {
+  input, select, textarea {
     width: 100%;
     padding: 11px 12px;
     border-radius: 10px;
     border: 1px solid #2c3543;
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     outline: none;
+    font-family: inherit;
   }
-  input:focus, select:focus { border-color: var(--gold); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
   .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -123,11 +124,21 @@
     letter-spacing: 0.4px;
   }
   button.btn-secondary {
-    padding: 8px 12px;
+    padding: 9px 12px;
     border-radius: 8px;
     border: 1px solid var(--gold-border);
     background: var(--gold-soft);
     color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.btn-danger {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    background: rgba(231, 76, 60, 0.14);
+    color: var(--crimson);
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
@@ -138,22 +149,34 @@
     gap: 8px;
     margin: 12px 0;
   }
+  .stat-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .stat-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
   .stat-box {
     background: var(--surface-2);
     border: 1px solid #262e3a;
     border-radius: 10px;
-    padding: 10px 8px;
+    padding: 10px 6px;
     text-align: center;
   }
-  .stat-box .lbl { font-size: 0.7rem; color: var(--muted); }
-  .stat-box .val { font-size: 1rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+  .stat-box .lbl { font-size: 0.68rem; color: var(--muted); }
+  .stat-box .val { font-size: 1rem; font-weight: 800; color: var(--gold); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .formula-box {
     background: #0d1015;
     border-left: 3px solid var(--gold);
     padding: 10px 12px;
     border-radius: 0 8px 8px 0;
-    font-size: 0.84rem;
-    margin-top: 10px;
+    font-size: 0.83rem;
+    margin-top: 8px;
     color: #d6dce5;
   }
   .formula-box strong { color: var(--gold); }
@@ -193,6 +216,7 @@
     height: 100%;
     background: linear-gradient(90deg, #b38b22, #f1c40f);
     border-radius: 6px;
+    transition: width 0.3s ease;
   }
   .bar-val { width: 34px; text-align: right; font-weight: 700; color: var(--gold); }
   table {
@@ -217,15 +241,15 @@
     background: #10141a;
     border-top: 1px solid var(--gold-border);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     z-index: 60;
-    padding: 6px 2px;
+    padding: 6px 1px;
   }
   nav.bottom-nav button {
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 0.64rem;
+    font-size: 0.58rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -237,7 +261,7 @@
     color: var(--gold);
     font-weight: 700;
   }
-  nav.bottom-nav button .ico { font-size: 1.08rem; }
+  nav.bottom-nav button .ico { font-size: 1.02rem; }
   .saved-chips {
     display: flex;
     flex-wrap: wrap;
@@ -264,9 +288,9 @@
     background: var(--surface-2);
     border: 1px solid var(--gold-border);
     border-radius: 10px;
-    padding: 6px 10px;
+    padding: 6px 9px;
     text-align: center;
-    min-width: 62px;
+    min-width: 72px;
   }
   .aksara-pill .jw {
     font-size: 1.35rem;
@@ -274,13 +298,41 @@
     line-height: 1.2;
   }
   .aksara-pill .syl {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--text);
   }
   .aksara-pill .num {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .toggle-row input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--gold);
+  }
+  .log-item {
+    background: var(--surface-2);
+    border: 1px solid #262e3a;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    font-size: 0.8rem;
+  }
+  .log-item .top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 3px;
   }
 </style>
 </head>
@@ -318,12 +370,18 @@
   <!-- TAB 2: HITUNGAN NAMA HANACARAKA -->
   <section id="tab-nama" class="tab-panel">
     <div class="card card-gold">
-      <div class="card-title">&#2949; Pemecah Arti Nama Hanacaraka (3 Sumber)</div>
-      <label>Nama Lengkap yang Dihitung</label>
+      <div class="card-title">&#2949; Pemecah Arti Nama Hanacaraka (5 Sumber)</div>
+      <label>Nama Utama yang Dihitung</label>
       <input type="text" id="h-nama" placeholder="Contoh: Neo Amir" value="Neo Amir">
-      <label>Tanggal Lahir (Opsional — untuk cek selaras nama &amp; weton)</label>
+      <label>Nama Pembanding / Nama Alternatif (Opsional)</label>
+      <input type="text" id="h-nama2" placeholder="Isi jika ingin membandingkan 2 nama...">
+      <label>Tanggal Lahir (Untuk Cek Keselarasan Nama &amp; Weton)</label>
       <input type="date" id="h-tgl" value="1997-01-06">
-      <button class="btn-primary" onclick="prosesHanacaraka()">Pecahkan Suku Kata &amp; Arti Nama</button>
+      <label class="toggle-row">
+        <input type="checkbox" id="h-sigeg" checked>
+        <span>Hitung <em>Panyigeg Wanda</em> (konsonan mati akhir seperti -r, -n, -ng, -k)</span>
+      </label>
+      <button class="btn-primary" onclick="prosesHanacaraka()">Pecahkan Aksara &amp; Arti Nama</button>
     </div>
     <div id="hasil-nama"></div>
   </section>
@@ -377,7 +435,119 @@
     <div id="hasil-naas"></div>
   </section>
 
-  <!-- TAB 6: KITAB & RUMUS LENGKAP -->
+  <!-- TAB 6: TIRAKAT NOFAP, KUAT DOA & SABDO DADI -->
+  <section id="tab-tirakat" class="tab-panel">
+    <div class="card card-gold">
+      <div class="card-title">&#9889; Timer Laku Brahmacari (NoFap &amp; Sabdo Dadi)</div>
+      <p style="font-size:0.82rem; color:var(--muted);">
+        Pantau durasi penjagaan energi vital (<em>Semen Retention / NoFap</em>) untuk memadatkan wadah batin, memperkuat doa, dan mengasah <em>Sabdo Dadi</em>.
+      </p>
+
+      <div class="stat-grid-4">
+        <div class="stat-box"><div class="lbl">HARI</div><div class="val" id="nf-days">0</div></div>
+        <div class="stat-box"><div class="lbl">JAM</div><div class="val" id="nf-hours">00</div></div>
+        <div class="stat-box"><div class="lbl">MENIT</div><div class="val" id="nf-mins">00</div></div>
+        <div class="stat-box"><div class="lbl">DETIK</div><div class="val" id="nf-secs">00</div></div>
+      </div>
+
+      <div id="nf-level-badge" style="margin-bottom:8px;"></div>
+      <div class="bar-row">
+        <div class="bar-age" id="nf-prog-lbl">0/3 hr</div>
+        <div class="bar-track"><div class="bar-fill" id="nf-prog-bar" style="width:0%"></div></div>
+        <div class="bar-val" id="nf-prog-pct">0%</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box"><div class="lbl">Rekor Terlama</div><div class="val" id="nf-best">0 Hr</div></div>
+        <div class="stat-box"><div class="lbl">Total Check-In</div><div class="val" id="nf-total-ci">0x</div></div>
+        <div class="stat-box"><div class="lbl">Daya Batin</div><div class="val" id="nf-power">10%</div></div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn-primary" style="margin-top:0; flex:2;" onclick="mulaiNofap()">Mulai Sekarang</button>
+        <button class="btn-danger" style="flex:1;" onclick="resetNofap()">Reset Ulang</button>
+      </div>
+
+      <label>Atur Waktu Mulai Manual (Jika sudah mulai sebelumnya)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="datetime-local" id="nf-manual-start" style="flex:2;">
+        <button class="btn-secondary" style="flex:1;" onclick="aturManualNofap()">Simpan Waktu</button>
+      </div>
+    </div>
+
+    <!-- CHECK-IN HARIAN -->
+    <div class="card">
+      <div class="card-title">&#10004; Check-In Harian &amp; Jurnal Wadah Batin</div>
+      <div id="nf-ci-status"></div>
+      <label>Kondisi Energi &amp; Rasa Hari Ini</label>
+      <select id="nf-mood">
+        <option value="Tenang, Wening & Khusyuk Doa">Tenang, Wening &amp; Khusyuk Doa</option>
+        <option value="Energi Meluap / Semangat Tinggi">Energi Meluap / Semangat Tinggi</option>
+        <option value="Godaan Berat — Berhasil Diredam">Godaan Berat — Berhasil Diredam</option>
+        <option value="Fokus Bekerja & Menjaga Lisan">Fokus Bekerja &amp; Menjaga Lisan</option>
+        <option value="Selaras dengan Puasa Weton / Apit Weton">Selaras dengan Puasa Weton / Apit Weton</option>
+      </select>
+      <label>Catatan Doa / Niat / Refleksi Singkat (Opsional)</label>
+      <input type="text" id="nf-note" placeholder="Contoh: Hari ke-6 aman, fokus wirid & jaga ucapan...">
+      <button class="btn-primary" onclick="checkinNofap()">Check-In Harian Sekarang</button>
+
+      <div class="method-item">
+        <span class="tag tag-good">Riwayat Check-In Terbaru</span>
+        <div id="nf-log-list" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <!-- ILMU ESOTERIS: SEMEN RETENTION, KUAT DOA & SABDO DADI -->
+    <div class="card">
+      <div class="card-title">&#128302; Rahasia Laku Brahmacari: Kuat Doa &amp; Sabdo Dadi</div>
+
+      <div class="method-item">
+        <span class="tag tag-good">1. Mengapa Semen Retention / NoFap Menguatkan Doa?</span>
+        <p style="font-size:0.84rem;">
+          Dalam khazanah spiritual Jawa (<em>Laku Brahmacari</em> / <em>Ngempet Syahwat</em>), sari pati energi reproduksi adalah inti <strong>Daya Prana</strong> (energi hidup) terkuat dalam raga manusia. Ketika energi ini tidak dihamburkan keluar melalui syahwat sesaat, ia terserap naik menjadi bahan bakar kesadaran batin:
+        </p>
+        <div class="formula-box">
+          &bull; <strong>Memadatkan Wadah Batin:</strong> Ibarat bendungan yang ditahan, tekanan energi spiritual di dalam diri menguat sehingga batin tidak mudah goyah.<br>
+          &bull; <strong>Kejernihan Cipta &amp; Rasa (Wening):</strong> Pikiran yang bebas dari kabut nafsu membuat getaran doa terpusat lurus tanpa terpecah-pecah.<br>
+          &bull; <strong>Sinergi Puasa Weton:</strong> Jika dipadukan dengan <em>Puasa Weton</em> atau <em>Puasa Apit Weton</em>, daya penarik hajat dan penolak sengkala hari naas meningkat berlipat ganda.
+        </div>
+      </div>
+
+      <div class="method-item">
+        <span class="tag tag-warn">2. Hubungan dengan Sabdo Dadi (Ucapan Bertuah)</span>
+        <p style="font-size:0.84rem;">
+          <strong>Sabdo Dadi</strong> adalah keadaan ketika keselarasan antara <em>Cipta</em> (pikiran), <em>Rasa</em> (batin), dan <em>Karsa</em> (ucapan) mencapai titik jenuh energi, sehingga apa yang terucap mudah terwujud menjadi kenyataan.
+        </p>
+        <div class="formula-box">
+          <strong>Peringatan Wajib Pelaku Tirakat:</strong><br>
+          Saat memasuki fase energi penuh (di atas 9, 21, hingga 40+ hari), <strong>wajib menjaga lisan</strong>. Jangan mengucap sumpah serapah, keluhan buruk, atau kutukan saat marah, karena getaran energi yang kuat dapat berbalik maupun mengenai sasaran secara cepat. Arahkan lisan hanya untuk doa baik, syukur, dan niat yang membangun.
+        </div>
+      </div>
+
+      <div class="method-item">
+        <span class="tag tag-good">3. 5 Tingkatan Siklus Laku Batin (Pola 3–6–9 &amp; 40 Hari)</span>
+        <table>
+          <tr><th>Durasi</th><th>Tingkatan</th><th>Pengaruh pada Doa &amp; Batin</th></tr>
+          <tr><td><strong>1 – 3 Hr</strong></td><td>Nata Pintu Rasa</td><td>Mengunci kebocoran energi awal &amp; menenangkan gejolak pikiran.</td></tr>
+          <tr><td><strong>4 – 9 Hr</strong></td><td>Pemadatan Prana</td><td>Fokus mulai tajam, daya tahan emosi meningkat, doa lebih khusyuk.</td></tr>
+          <tr><td><strong>10 – 21 Hr</strong></td><td>Bening Wadah Batin</td><td>Aura kewibawaan menguat, intuisi/firasat batin makin peka.</td></tr>
+          <tr><td><strong>22 – 40 Hr</strong></td><td>Kuat Doa &amp; Cipta</td><td>Energi batin matang (<em>selapan</em> lebih); doa &amp; niat memiliki daya dorong kuat.</td></tr>
+          <tr><td><strong>41 – 90+ Hr</strong></td><td>Sabdo Dadi</td><td>Keselarasan ucapan dan batin; tuah kata-kata sangat kuat (wajib jaga lisan).</td></tr>
+        </table>
+      </div>
+
+      <div class="method-item">
+        <span class="tag tag-bad">4. Cara Transmutasi Energi Saat Dorongan Muncul</span>
+        <p style="font-size:0.83rem;">
+          1. <strong>Tarik Napas Dalam &amp; Tahan di Pusar:</strong> Tarik napas perlahan lewat hidung, tahan 6 detik di bawah pusar sambil memusatkan niat menarik energi naik ke kepala/hati, lalu hembuskan perlahan.<br>
+          2. <strong>Basuh Air Dingin:</strong> Segera cuci muka, tengkuk, atau mandi air dingin untuk menurunkan panas syahwat.<br>
+          3. <strong>Alihkan ke Wirid / Doa / Gerak Fisik:</strong> Segera ubah arah energi menjadi bacaan doa, olahraga ringan, atau pekerjaan yang membutuhkan fokus penuh.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: KITAB & RUMUS LENGKAP -->
   <section id="tab-kitab" class="tab-panel">
     <div class="card card-gold">
       <div class="card-title">&#128214; Sumber Kitab &amp; Rumus Baku Primbon</div>
@@ -400,12 +570,12 @@
       </div>
 
       <div class="method-item">
-        <span class="tag tag-good">2. Tabel 20 Aksara Hanacaraka (3 Sumber Kitab)</span>
+        <span class="tag tag-good">2. Tabel 20 Aksara Hanacaraka (Multi-Sumber)</span>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
-          Suku kata berawalan vokal murni (<em>A, I, U, E, O</em>) dihitung memakai aksara <strong>Ha</strong> (ꦲ). Konsonan mati di akhir suku kata berfungsi sebagai <em>sandhangan panyigeg</em>.
+          Suku kata berawalan vokal murni (<em>A, I, U, E, O</em>) memakai aksara <strong>Ha (ꦲ)</strong>. Nilai <em>Sandhangan Swara</em>: a=0, i=1, u=2, e=3, o=4.
         </p>
         <table>
-          <tr><th>No</th><th>Aksara</th><th>Latin</th><th>Carakan</th><th>Centhini</th><th>Kolom 5</th></tr>
+          <tr><th>No</th><th>Aksara</th><th>Latin</th><th>Carakan</th><th>Centhini</th><th>Lajur 5</th></tr>
           <tr><td>1</td><td>ꦲ</td><td>Ha (A/I/U/E/O)</td><td>1</td><td>10</td><td>1</td></tr>
           <tr><td>2</td><td>ꦤ</td><td>Na</td><td>2</td><td>2</td><td>2</td></tr>
           <tr><td>3</td><td>ꦕ</td><td>Ca</td><td>3</td><td>3</td><td>3</td></tr>
@@ -432,32 +602,24 @@
       <div class="method-item">
         <span class="tag tag-warn">3. Betaljemur Adammakna (Jodoh Sisa 8)</span>
         <p style="font-size:0.83rem;">
-          <strong>Rumus:</strong> <code>(Neptu Pria + Neptu Wanita) &divide; 8</code>, lalu diambil <strong>angka sisanya</strong> (jika habis dibagi 8 maka sisa = 8):<br>
-          &bull; <strong>Sisa 1 (Pegat):</strong> Rawan masalah ekonomi, kekuasaan, atau perselingkuhan.<br>
-          &bull; <strong>Sisa 2 (Ratu):</strong> Dihormati lingkungan, harmonis, berwibawa.<br>
-          &bull; <strong>Sisa 3 (Jodoh):</strong> Saling menerima kekurangan, rukun sampai tua.<br>
-          &bull; <strong>Sisa 4 (Topo):</strong> Susah di awal membangun rumah tangga, makmur di masa tua.<br>
-          &bull; <strong>Sisa 5 (Tinari):</strong> Mudah mencari rezeki, sering mendapat keberuntungan.<br>
-          &bull; <strong>Sisa 6 (Padu):</strong> Sering cekcok perkara sepele namun tidak sampai bercerai.<br>
-          &bull; <strong>Sisa 7 (Sujanan):</strong> Rawan pertengkaran akibat cemburu.<br>
-          &bull; <strong>Sisa 8 (Pesthi):</strong> Rukun, tenteram, damai hingga akhir hayat.
+          <strong>Rumus:</strong> <code>(Neptu Pria + Neptu Wanita) &divide; 8</code>, diambil <strong>angka sisanya</strong> (jika habis dibagi 8 maka sisa = 8):<br>
+          &bull; <strong>1. Pegat:</strong> Rawan masalah ekonomi, kekuasaan, atau perselingkuhan.<br>
+          &bull; <strong>2. Ratu:</strong> Dihormati lingkungan, harmonis, berwibawa.<br>
+          &bull; <strong>3. Jodoh:</strong> Saling menerima kekurangan, rukun sampai tua.<br>
+          &bull; <strong>4. Topo:</strong> Susah di awal membangun rumah tangga, makmur di masa tua.<br>
+          &bull; <strong>5. Tinari:</strong> Mudah mencari rezeki, sering mendapat keberuntungan.<br>
+          &bull; <strong>6. Padu:</strong> Sering cekcok perkara sepele namun tidak sampai bercerai.<br>
+          &bull; <strong>7. Sujanan:</strong> Rawan pertengkaran akibat cemburu.<br>
+          &bull; <strong>8. Pesthi:</strong> Rukun, tenteram, damai hingga akhir hayat.
         </p>
       </div>
 
       <div class="method-item">
-        <span class="tag tag-good">4. Primbon Pakuwon &amp; Lukmanakim (Sisa 5 &amp; Sisa 4)</span>
-        <p style="font-size:0.83rem;">
-          &bull; <strong>Siklus 5 (Sri, Lungguh, Gedhong, Lara, Pati):</strong> Total neptu dibagi 5. Jatuh pada <em>Sri</em> (makmur), <em>Lungguh</em> (berpangkat/derajat), atau <em>Gedhong</em> (kaya) dianggap baik. Jika jatuh pada <em>Lara</em> atau <em>Pati</em>, disarankan tebusan/selamatan weton.<br>
-          &bull; <strong>Serat Centhini (Naktu Dino Saja &divide; 4):</strong> Khusus menjumlahkan neptu hari lahir saja (tanpa pasaran) lalu dibagi 4: <em>1. Gento, 2. Gembili, 3. Sri, 4. Punggel</em>.
-        </p>
-      </div>
-
-      <div class="method-item">
-        <span class="tag tag-bad">5. Rumus Hari Naas &amp; Puasa Apit Weton</span>
+        <span class="tag tag-bad">4. Hari Naas, Puasa Apit Weton &amp; Laku Brahmacari</span>
         <p style="font-size:0.83rem;">
           &bull; <strong>Dino Naas (Geblag):</strong> Dihitung 4 hari setelah hari kelahiran (misal Senin Legi &rarr; Kamis Wage).<br>
           &bull; <strong>Was Gede (Naas Ageng):</strong> Dihitung maju sebanyak jumlah neptu weton dari hari lahir.<br>
-          &bull; <strong>Puasa Apit Weton:</strong> Puasa 3 hari berturut-turut (H-1 sebelum weton, hari H weton, dan H+1 setelah weton) untuk memperkuat wadah batin dan meredam sengkala hari naas.
+          &bull; <strong>Puasa Apit Weton &amp; Laku Brahmacari:</strong> Puasa 3 hari berturut-turut (H-1, hari H, H+1 weton) yang dipadukan dengan penjagaan energi vital (<em>NoFap / Semen Retention</em>) untuk memadatkan wadah batin, menguatkan doa, dan menyelaraskan tuah ucapan (<em>Sabdo Dadi</em>).
         </p>
       </div>
     </div>
@@ -471,6 +633,7 @@
   <button onclick="switchTab('jodoh', this)"><span class="ico">&#9829;</span>Jodoh</button>
   <button onclick="switchTab('rezeki', this)"><span class="ico">&#9733;</span>Rezeki</button>
   <button onclick="switchTab('naas', this)"><span class="ico">&#9888;</span>Naas</button>
+  <button onclick="switchTab('tirakat', this)"><span class="ico">&#9889;</span>Tirakat</button>
   <button onclick="switchTab('kitab', this)"><span class="ico">&#128214;</span>Kitab</button>
 </nav>
 
@@ -699,7 +862,7 @@ function prosesWeton() {
 }
 
 // ==========================================
-// MESIN PEMECAH NAMA HANACARAKA
+// MESIN PEMECAH NAMA HANACARAKA (5 SUMBER)
 // ==========================================
 function mapKonsonanKeAksara(c) {
   const map = {
@@ -727,15 +890,20 @@ function mapKonsonanKeAksara(c) {
   return map[c] || 'ha';
 }
 
-function pecahHanacaraka(namaLengkap) {
+function nilaiSandhanganVokal(v) {
+  const map = { a: 0, i: 1, u: 2, e: 3, o: 4 };
+  return map[v] !== undefined ? map[v] : 0;
+}
+
+function pecahHanacaraka(namaLengkap, hitungSigeg = true) {
   const words = namaLengkap.trim().split(/\s+/).filter(Boolean);
   const hasilSukuKata = [];
 
-  for (const rawWord of words) {
+  for (let wIndex = 0; wIndex < words.length; wIndex++) {
+    const rawWord = words[wIndex];
     const clean = rawWord.toLowerCase().replace(/[^a-z]/g, '');
     if (!clean) continue;
 
-    // Tokenisasi huruf menjadi unit konsonan (termasuk ng, ny, dh, th, kh, gh, sy) dan vokal
     const tokens = [];
     let i = 0;
     while (i < clean.length) {
@@ -752,22 +920,23 @@ function pecahHanacaraka(namaLengkap) {
       }
     }
 
-    // Jika kata tidak mengandung vokal sama sekali (misal singkatan "M"), ambil huruf pertamanya
     if (!tokens.some(t => t.type === 'V')) {
       const key = mapKonsonanKeAksara(tokens[0].val);
       hasilSukuKata.push({
+        wordIdx: wIndex,
+        word: rawWord,
         suku: rawWord,
         aksaraKey: key,
         data: HANACARAKA_DATA[key],
-        catatan: 'Konsonan tunggal'
+        sandhangan: 0,
+        sigegVal: 0,
+        sigegText: ''
       });
       continue;
     }
 
-    // Pecah berdasarkan setiap inti vokal (suku kata hidup dalam aksara Jawa)
     let idx = 0;
     while (idx < tokens.length) {
-      // Cari vokal berikutnya
       let vIdx = idx;
       while (vIdx < tokens.length && tokens[vIdx].type !== 'V') {
         vIdx++;
@@ -776,35 +945,36 @@ function pecahHanacaraka(namaLengkap) {
 
       const onsetCount = vIdx - idx;
       let aksaraKey = 'ha';
-      let catatan = 'Vokal murni -> Aksara Ha';
-
-      if (onsetCount === 1) {
+      if (onsetCount >= 1) {
         aksaraKey = mapKonsonanKeAksara(tokens[idx].val);
-        catatan = `Konsonan ${tokens[idx].disp.toUpperCase()} -> ${HANACARAKA_DATA[aksaraKey].latin}`;
-      } else if (onsetCount >= 2) {
-        // Gugus konsonan (misal Pra, Sri, Tri) -> konsonan awal menjadi aksara utama + cakra/pengkal
-        aksaraKey = mapKonsonanKeAksara(tokens[idx].val);
-        catatan = `Gugus ${tokens.slice(idx, vIdx).map(t => t.disp).join('')} -> ${HANACARAKA_DATA[aksaraKey].latin}`;
       }
 
-      // Tentukan konsonan penutup (coda) jika ada sebelum suku kata berikutnya
+      const vokalChar = tokens[vIdx].val;
+      const sandhangan = nilaiSandhanganVokal(vokalChar);
+
       let endIdx = vIdx + 1;
+      let sigegKey = null;
+      let sigegDisp = '';
       if (endIdx < tokens.length && tokens[endIdx].type === 'C') {
-        if (endIdx + 1 >= tokens.length) {
-          // Konsonan mati di akhir kata (misal -r pada Amir, -n pada Dian)
-          endIdx += 1;
-        } else if (tokens[endIdx + 1].type === 'C') {
-          // Konsonan mati di tengah kata (misal -s pada Na-res-wa-ri, -n pada Su-san-to)
+        if (endIdx + 1 >= tokens.length || tokens[endIdx + 1].type === 'C') {
+          sigegKey = mapKonsonanKeAksara(tokens[endIdx].val);
+          sigegDisp = tokens[endIdx].disp;
           endIdx += 1;
         }
       }
 
       const sukuDisp = tokens.slice(idx, endIdx).map(t => t.disp).join('');
+      const sigegVal = (hitungSigeg && sigegKey) ? HANACARAKA_DATA[sigegKey].kolom : 0;
+
       hasilSukuKata.push({
+        wordIdx: wIndex,
+        word: rawWord,
         suku: sukuDisp,
         aksaraKey,
         data: HANACARAKA_DATA[aksaraKey],
-        catatan
+        sandhangan,
+        sigegVal,
+        sigegText: sigegDisp ? `Sigeg -${sigegDisp} (+${sigegVal})` : ''
       });
 
       idx = endIdx;
@@ -814,19 +984,15 @@ function pecahHanacaraka(namaLengkap) {
   return hasilSukuKata;
 }
 
-function prosesHanacaraka() {
-  const nama = document.getElementById('h-nama').value.trim();
-  const tgl = document.getElementById('h-tgl').value;
-  if (!nama) return;
+function analisisSatuNama(nama, tgl, hitungSigeg) {
+  const list = pecahHanacaraka(nama, hitungSigeg);
+  if (list.length === 0) return null;
 
-  const list = pecahHanacaraka(nama);
-  if (list.length === 0) return;
-
-  const totalCarakan = list.reduce((s, x) => s + x.data.carakan, 0);
+  const totalCarakan = list.reduce((s, x) => s + x.data.carakan + x.sigegVal, 0);
   const totalCenthini = list.reduce((s, x) => s + x.data.centhini, 0);
   const totalKolom = list.reduce((s, x) => s + x.data.kolom, 0);
+  const totalSabdaGuru = list.reduce((s, x) => s + x.data.carakan + x.sandhangan + x.sigegVal, 0);
 
-  // Metode 1: Siklus 5 (Sri, Lungguh, Gedhong, Lara, Pati) dari Urutan Carakan (1-20)
   const sisa5Carakan = totalCarakan % 5 === 0 ? 5 : totalCarakan % 5;
   const makna5 = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Murah sandang pangan, mudah mendapat simpati dan rezeki yang mengalir lancar.' },
@@ -836,7 +1002,6 @@ function prosesHanacaraka() {
     5: { nama: 'PATI (Purna)', status: 'tag-bad', desc: 'Hitungan genap/habis (Pati); bermakna sering mengalami titik balik besar atau harus mengalah sebelum menemukan jalan sukses.' }
   }[sisa5Carakan];
 
-  // Metode 2: Serat Centhini (Sisa bagi 7)
   const sisa7Centhini = totalCenthini % 7 === 0 ? 7 : totalCenthini % 7;
   const makna7Centhini = {
     1: { nama: 'SEGARA ALIT', status: 'tag-good', desc: 'Berhati lapang (pradah), bijaksana, mampu menampung berbagai persoalan hidup.' },
@@ -848,7 +1013,6 @@ function prosesHanacaraka() {
     7: { nama: 'PURNAMASIDHI', status: 'tag-good', desc: 'Membawa cahaya terang di hati, cerdas, jernih dalam berpikir, dan disegani.' }
   }[sisa7Centhini];
 
-  // Metode 3: Betaljemur Adammakna Kolom 5 (Sisa bagi 5)
   const sisa5Kolom = totalKolom % 5 === 0 ? 5 : totalKolom % 5;
   const makna5Kolom = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Membawa keberkahan rezeki dan kelancaran usaha.' },
@@ -858,7 +1022,25 @@ function prosesHanacaraka() {
     5: { nama: 'PATI', status: 'tag-bad', desc: 'Sifat nama berat; dianjurkan menyelaraskan dengan nama panggilan sehari-hari yang bernilai Sri/Lungguh/Gedhong.' }
   }[sisa5Kolom];
 
-  // Keselarasan dengan Weton (jika tanggal lahir diisi)
+  const sisa4Sabda = totalSabdaGuru % 4 === 0 ? 4 : totalSabdaGuru % 4;
+  const makna4Sabda = {
+    1: { nama: 'GENTO', status: 'tag-warn', desc: 'Ujian keteguhan hati di awal perjalanan, kuat dalam tirakat ilmu.' },
+    2: { nama: 'GEMBILI', status: 'tag-good', desc: 'Subur rezeki, banyak dukungan keluarga dan relasi.' },
+    3: { nama: 'SRI', status: 'tag-good', desc: 'Tentram, makmur sandang pangan, disukai banyak orang.' },
+    4: { nama: 'PUNGGEL', status: 'tag-bad', desc: 'Rentan terputus rencana di tengah jalan jika tidak konsisten.' }
+  }[sisa4Sabda];
+
+  const wordsMap = {};
+  list.forEach(item => {
+    if (!wordsMap[item.wordIdx]) wordsMap[item.wordIdx] = { word: item.word, sum: 0 };
+    wordsMap[item.wordIdx].sum += item.data.carakan + item.sigegVal;
+  });
+  const wordEntries = Object.values(wordsMap).map(w => {
+    const s5 = w.sum % 5 === 0 ? 5 : w.sum % 5;
+    const lbl5 = ['','Sri','Lungguh','Gedhong','Lara','Pati'][s5];
+    return `${w.word} (${w.sum} &rarr; ${lbl5})`;
+  });
+
   let wetonSyncHtml = '';
   if (tgl) {
     const w = hitungWeton(tgl);
@@ -870,22 +1052,26 @@ function prosesHanacaraka() {
     const gabungWetonNama = (w.neptu + totalCarakan) % 5 === 0 ? 5 : (w.neptu + totalCarakan) % 5;
     const namaGabung5 = ['','SRI (Sangat Selaras - Rezeki)','LUNGGUH (Selaras - Derajat)','GEDHONG (Selaras - Kemakmuran)','LARA (Kurang Selaras - Ujian)','PATI (Berat - Perlu Tebusan Weton)'][gabungWetonNama];
 
+    const gabungSisa8 = (w.neptu + totalCarakan) % 8 === 0 ? 8 : (w.neptu + totalCarakan) % 8;
+    const namaGabung8 = ['','Pegat (Ujian)','Ratu (Berwibawa)','Jodoh (Menyatu dengan jiwa)','Topo (Matang lewat tirakat)','Tinari (Lancar rezeki)','Padu (Dinamis)','Sujanan (Waspada)','Pesthi (Tentram & langgeng)'][gabungSisa8];
+
     wetonSyncHtml = `
       <div class="method-item">
-        <span class="tag ${gabungWetonNama <= 3 ? 'tag-good' : 'tag-warn'}">Keselarasan Nama dengan Weton (${w.weton})</span>
+        <span class="tag ${gabungWetonNama <= 3 ? 'tag-good' : 'tag-warn'}">Metode 5: Keselarasan Nama dengan Weton (${w.weton})</span>
         <p style="font-size:0.84rem;">
-          &bull; <strong>Aksara Weton Kelahiran:</strong> Neptu ${w.weton} = <strong>${w.neptu}</strong> &rarr; urutan ke-${w.neptu} Hanacaraka adalah <strong>${aksaraWeton.jw} (${aksaraWeton.latin})</strong>. Huruf depan nama Anda adalah <strong>${aksaraAwalNama.jw} (${aksaraAwalNama.latin})</strong> (${cocokAwal ? 'Tepat sejalur dengan aksara weton!' : 'Berbeda aksara awal, selaraskan lewat makna gabungan'}).<br>
-          &bull; <strong>Gabungan Neptu Weton (${w.neptu}) + Neptu Carakan Nama (${totalCarakan}) = ${w.neptu + totalCarakan} &divide; 5:</strong> Jatuh pada <strong>${namaGabung5}</strong>.
+          &bull; <strong>Aksara Weton Kelahiran:</strong> Neptu ${w.weton} = <strong>${w.neptu}</strong> &rarr; urutan ke-${w.neptu} Hanacaraka adalah <strong>${aksaraWeton.jw} (${aksaraWeton.latin})</strong>. Aksara awal nama Anda adalah <strong>${aksaraAwalNama.jw} (${aksaraAwalNama.latin})</strong> (${cocokAwal ? 'Tepat sejalur dengan aksara weton!' : 'Berbeda aksara awal, selaraskan lewat makna gabungan'}).<br>
+          &bull; <strong>Gabungan Weton (${w.neptu}) + Carakan (${totalCarakan}) = ${w.neptu + totalCarakan} &divide; 5:</strong> Jatuh pada <strong>${namaGabung5}</strong>.<br>
+          &bull; <strong>Kecocokan Jiwa &amp; Nama (${w.neptu + totalCarakan} &divide; 8):</strong> Jatuh pada <strong>${namaGabung8}</strong>.
         </p>
       </div>
     `;
   }
 
-  document.getElementById('hasil-nama').innerHTML = `
+  return `
     <div class="card">
       <div class="card-title">&#2949; Hasil Pemecahan Nama: ${nama}</div>
       <p style="font-size:0.82rem; color:var(--muted);">
-        Dipecah menjadi <strong>${list.length} suku kata aksara nglegena</strong>:
+        Dipecah menjadi <strong>${list.length} suku kata aksara Jawa</strong> &bull; Per kata: ${wordEntries.join(' | ')}
       </p>
 
       <div class="aksara-grid">
@@ -893,22 +1079,24 @@ function prosesHanacaraka() {
           <div class="aksara-pill">
             <div class="jw">${item.data.jw}</div>
             <div class="syl">${item.suku} (${item.data.latin})</div>
-            <div class="num">C:${item.data.carakan} | S:${item.data.centhini} | K:${item.data.kolom}</div>
+            <div class="num">C:${item.data.carakan} | S:${item.data.centhini} | L:${item.data.kolom}</div>
+            ${item.sigegText ? `<div class="num" style="color:var(--gold);">${item.sigegText}</div>` : ''}
           </div>
         `).join('')}
       </div>
 
-      <div class="stat-grid">
+      <div class="stat-grid-2">
         <div class="stat-box"><div class="lbl">Neptu Carakan</div><div class="val">${totalCarakan}</div></div>
         <div class="stat-box"><div class="lbl">Neptu Centhini</div><div class="val">${totalCenthini}</div></div>
-        <div class="stat-box"><div class="lbl">Neptu Kolom 5</div><div class="val">${totalKolom}</div></div>
+        <div class="stat-box"><div class="lbl">Neptu Lajur 5</div><div class="val">${totalKolom}</div></div>
+        <div class="stat-box"><div class="lbl">Neptu Sabda Guru</div><div class="val">${totalSabdaGuru}</div></div>
       </div>
 
       <div class="method-item">
         <span class="tag ${makna5.status}">Metode 1 (Urutan Carakan 1–20 &divide; 5): ${makna5.nama}</span>
         <p style="font-size:0.84rem;">${makna5.desc}</p>
         <div class="formula-box">
-          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.carakan})`).join(' + ')} = <strong>${totalCarakan}</strong> &divide; 5 = ${Math.floor(totalCarakan/5)} sisa <strong>${sisa5Carakan} (${makna5.nama})</strong>.
+          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.carakan + x.sigegVal})`).join(' + ')} = <strong>${totalCarakan}</strong> &divide; 5 = ${Math.floor(totalCarakan/5)} sisa <strong>${sisa5Carakan} (${makna5.nama})</strong>.
         </div>
       </div>
 
@@ -921,16 +1109,36 @@ function prosesHanacaraka() {
       </div>
 
       <div class="method-item">
-        <span class="tag ${makna5Kolom.status}">Metode 3 (Kolom Adammakna 1–5 &divide; 5): ${makna5Kolom.nama}</span>
+        <span class="tag ${makna5Kolom.status}">Metode 3 (Lajur Adammakna 1–5 &divide; 5): ${makna5Kolom.nama}</span>
         <p style="font-size:0.84rem;">${makna5Kolom.desc}</p>
         <div class="formula-box">
           <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.kolom})`).join(' + ')} = <strong>${totalKolom}</strong> &divide; 5 = ${Math.floor(totalKolom/5)} sisa <strong>${sisa5Kolom} (${makna5Kolom.nama})</strong>.
         </div>
       </div>
 
+      <div class="method-item">
+        <span class="tag ${makna4Sabda.status}">Metode 4 (Primbon Sabda Guru + Sandhangan &divide; 4): ${makna4Sabda.nama}</span>
+        <p style="font-size:0.84rem;">${makna4Sabda.desc}</p>
+        <div class="formula-box">
+          <strong>Cara Hitung:</strong> Carakan + Sandhangan Vokal (a=0, i=1, u=2, e=3, o=4) = <strong>${totalSabdaGuru}</strong> &divide; 4 sisa <strong>${sisa4Sabda} (${makna4Sabda.nama})</strong>.
+        </div>
+      </div>
+
       ${wetonSyncHtml}
     </div>
   `;
+}
+
+function prosesHanacaraka() {
+  const nama1 = document.getElementById('h-nama').value.trim();
+  const nama2 = document.getElementById('h-nama2').value.trim();
+  const tgl = document.getElementById('h-tgl').value;
+  const hitungSigeg = document.getElementById('h-sigeg').checked;
+
+  let html = '';
+  if (nama1) html += analisisSatuNama(nama1, tgl, hitungSigeg);
+  if (nama2) html += analisisSatuNama(nama2, tgl, hitungSigeg);
+  document.getElementById('hasil-nama').innerHTML = html;
 }
 
 function prosesJodoh() {
@@ -1133,13 +1341,205 @@ function prosesNaas() {
       ${targetHtml}
 
       <div class="method-item">
-        <span class="tag tag-good">Solusi Tolak Bala: Puasa Apit Weton</span>
+        <span class="tag tag-good">Solusi Tolak Bala: Puasa Apit Weton &amp; Laku Brahmacari</span>
         <p style="font-size:0.83rem;">
-          Untuk meredam energi sengkala pada hari naas, lakukan <strong>Puasa Apit Weton</strong> selama 3 hari berturut-turut: mulai sehari sebelum <strong>${w.weton}</strong>, tepat pada hari <strong>${w.weton}</strong>, dan sehari sesudahnya.
+          Untuk meredam energi sengkala pada hari naas, lakukan <strong>Puasa Apit Weton</strong> selama 3 hari berturut-turut (H-1 sebelum <strong>${w.weton}</strong>, hari H <strong>${w.weton}</strong>, dan H+1 sesudahnya) disertai penjagaan energi vital (<em>Laku Brahmacari / NoFap</em>) agar wadah batin tetap penuh dan doa semakin tajam.
         </p>
       </div>
     </div>
   `;
+}
+
+// ==========================================
+// MESIN TIRAKAT NOFAP, KUAT DOA & SABDO DADI
+// ==========================================
+function getNofapState() {
+  const raw = localStorage.getItem('dream_nofap_v1');
+  if (!raw) {
+    return { startTime: null, bestSeconds: 0, checkins: [] };
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    return { startTime: null, bestSeconds: 0, checkins: [] };
+  }
+}
+
+function saveNofapState(state) {
+  localStorage.setItem('dream_nofap_v1', JSON.stringify(state));
+}
+
+function getLocalDateStr() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function mulaiNofap() {
+  const st = getNofapState();
+  st.startTime = Date.now();
+  saveNofapState(st);
+  updateNofapUI();
+}
+
+function aturManualNofap() {
+  const val = document.getElementById('nf-manual-start').value;
+  if (!val) return;
+  const ts = new Date(val).getTime();
+  if (isNaN(ts) || ts > Date.now()) {
+    alert('Waktu mulai tidak boleh melebihi waktu saat ini.');
+    return;
+  }
+  const st = getNofapState();
+  st.startTime = ts;
+  saveNofapState(st);
+  updateNofapUI();
+}
+
+function resetNofap() {
+  const st = getNofapState();
+  if (st.startTime) {
+    const elapsed = Math.floor((Date.now() - st.startTime) / 1000);
+    if (elapsed > (st.bestSeconds || 0)) {
+      st.bestSeconds = elapsed;
+    }
+  }
+  st.startTime = Date.now();
+  saveNofapState(st);
+  updateNofapUI();
+}
+
+function checkinNofap() {
+  const st = getNofapState();
+  if (!st.startTime) {
+    st.startTime = Date.now();
+  }
+  const today = getLocalDateStr();
+  const mood = document.getElementById('nf-mood').value;
+  const note = document.getElementById('nf-note').value.trim();
+  const elapsedDays = Math.floor((Date.now() - st.startTime) / 86400000);
+
+  const existingIdx = st.checkins.findIndex(c => c.date === today);
+  const entry = {
+    date: today,
+    mood,
+    note: note || 'Menjaga wadah batin & lisan.',
+    dayCount: elapsedDays
+  };
+
+  if (existingIdx >= 0) {
+    st.checkins[existingIdx] = entry;
+  } else {
+    st.checkins.unshift(entry);
+  }
+
+  saveNofapState(st);
+  document.getElementById('nf-note').value = '';
+  updateNofapUI();
+}
+
+function getSabdoDadiLevel(days) {
+  if (days < 3) {
+    return {
+      title: 'Tingkat 1: Nata Pintu Rasa (0–3 Hari)',
+      cls: 'tag-warn',
+      nextTarget: 3,
+      prevTarget: 0,
+      power: Math.min(25, 10 + days * 5)
+    };
+  }
+  if (days < 9) {
+    return {
+      title: 'Tingkat 2: Pemadatan Daya Prana (3–9 Hari)',
+      cls: 'tag-warn',
+      nextTarget: 9,
+      prevTarget: 3,
+      power: Math.min(50, 25 + Math.floor(((days - 3) / 6) * 25))
+    };
+  }
+  if (days < 21) {
+    return {
+      title: 'Tingkat 3: Bening Wadah Batin (9–21 Hari)',
+      cls: 'tag-good',
+      nextTarget: 21,
+      prevTarget: 9,
+      power: Math.min(75, 50 + Math.floor(((days - 9) / 12) * 25))
+    };
+  }
+  if (days < 40) {
+    return {
+      title: 'Tingkat 4: Kuat Doa & Tajam Cipta (21–40 Hari)',
+      cls: 'tag-good',
+      nextTarget: 40,
+      prevTarget: 21,
+      power: Math.min(92, 75 + Math.floor(((days - 21) / 19) * 17))
+    };
+  }
+  return {
+    title: 'Tingkat 5: Sabdo Dadi & Kewibawaan Batin (40+ Hari — Wajib Jaga Lisan)',
+    cls: 'tag-good',
+    nextTarget: 90,
+    prevTarget: 40,
+    power: Math.min(100, 92 + Math.floor(((days - 40) / 50) * 8))
+  };
+}
+
+function updateNofapUI() {
+  const st = getNofapState();
+  const now = Date.now();
+  let elapsedSec = 0;
+
+  if (st.startTime && now >= st.startTime) {
+    elapsedSec = Math.floor((now - st.startTime) / 1000);
+    if (elapsedSec > (st.bestSeconds || 0)) {
+      st.bestSeconds = elapsedSec;
+      saveNofapState(st);
+    }
+  }
+
+  const days = Math.floor(elapsedSec / 86400);
+  const hours = Math.floor((elapsedSec % 86400) / 3600);
+  const mins = Math.floor((elapsedSec % 3600) / 60);
+  const secs = elapsedSec % 60;
+
+  document.getElementById('nf-days').textContent = days;
+  document.getElementById('nf-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('nf-mins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('nf-secs').textContent = String(secs).padStart(2, '0');
+
+  const bestDays = Math.floor((st.bestSeconds || 0) / 86400);
+  document.getElementById('nf-best').textContent = `${bestDays} Hr`;
+  document.getElementById('nf-total-ci').textContent = `${st.checkins.length}x`;
+
+  const lvl = getSabdoDadiLevel(days);
+  document.getElementById('nf-power').textContent = `${lvl.power}%`;
+  document.getElementById('nf-level-badge').innerHTML = `<span class="tag ${lvl.cls}">${lvl.title}</span>`;
+
+  const span = Math.max(1, lvl.nextTarget - lvl.prevTarget);
+  const prog = Math.min(100, Math.max(0, Math.round(((days - lvl.prevTarget) / span) * 100)));
+  document.getElementById('nf-prog-lbl').textContent = `${days}/${lvl.nextTarget} hr`;
+  document.getElementById('nf-prog-bar').style.width = `${prog}%`;
+  document.getElementById('nf-prog-pct').textContent = `${prog}%`;
+
+  const today = getLocalDateStr();
+  const sudahCi = st.checkins.some(c => c.date === today);
+  document.getElementById('nf-ci-status').innerHTML = sudahCi
+    ? `<span class="tag tag-good">&#10003; Sudah Check-In Hari Ini (${today})</span>`
+    : `<span class="tag tag-warn">&#9679; Belum Check-In Hari Ini (${today})</span>`;
+
+  const logEl = document.getElementById('nf-log-list');
+  if (st.checkins.length === 0) {
+    logEl.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">Belum ada riwayat check-in harian. Klik tombol di atas untuk mulai mencatat.</p>`;
+  } else {
+    logEl.innerHTML = st.checkins.slice(0, 14).map(c => `
+      <div class="log-item">
+        <div class="top"><span>${c.date} (Hari ke-${c.dayCount})</span><span>${c.mood}</span></div>
+        <div style="color:#d6dce5;">${c.note}</div>
+      </div>
+    `).join('');
+  }
 }
 
 function switchTab(id, btn) {
@@ -1193,13 +1593,15 @@ function renderProfiles() {
 }
 
 // Inisialisasi awal
-document.getElementById('n-target').value = new Date().toISOString().split('T')[0];
+document.getElementById('n-target').value = getLocalDateStr();
 renderProfiles();
 prosesWeton();
 prosesHanacaraka();
 prosesJodoh();
 prosesRezeki();
 prosesNaas();
+updateNofapUI();
+setInterval(updateNofapUI, 1000);
 </script>
 </body>
 </html>
