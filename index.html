@@ -198,12 +198,12 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     margin-top: 8px;
   }
   th, td {
     border: 1px solid #262e3b;
-    padding: 7px 8px;
+    padding: 6px 7px;
     text-align: left;
   }
   th { background: #1a2029; color: var(--gold); }
@@ -217,7 +217,7 @@
     background: #10141a;
     border-top: 1px solid var(--gold-border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     z-index: 60;
     padding: 6px 2px;
   }
@@ -225,19 +225,19 @@
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    padding: 4px 2px;
+    gap: 2px;
+    padding: 4px 1px;
     cursor: pointer;
   }
   nav.bottom-nav button.active {
     color: var(--gold);
     font-weight: 700;
   }
-  nav.bottom-nav button .ico { font-size: 1.15rem; }
+  nav.bottom-nav button .ico { font-size: 1.08rem; }
   .saved-chips {
     display: flex;
     flex-wrap: wrap;
@@ -254,6 +254,34 @@
     cursor: pointer;
   }
   .chip span { color: var(--crimson); margin-left: 6px; font-weight: bold; }
+  .aksara-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .aksara-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    text-align: center;
+    min-width: 62px;
+  }
+  .aksara-pill .jw {
+    font-size: 1.35rem;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .aksara-pill .syl {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .aksara-pill .num {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
@@ -287,7 +315,20 @@
     <div id="hasil-weton"></div>
   </section>
 
-  <!-- TAB 2: HITUNGAN JODOH -->
+  <!-- TAB 2: HITUNGAN NAMA HANACARAKA -->
+  <section id="tab-nama" class="tab-panel">
+    <div class="card card-gold">
+      <div class="card-title">&#2949; Pemecah Arti Nama Hanacaraka (3 Sumber)</div>
+      <label>Nama Lengkap yang Dihitung</label>
+      <input type="text" id="h-nama" placeholder="Contoh: Neo Amir" value="Neo Amir">
+      <label>Tanggal Lahir (Opsional — untuk cek selaras nama &amp; weton)</label>
+      <input type="date" id="h-tgl" value="1997-01-06">
+      <button class="btn-primary" onclick="prosesHanacaraka()">Pecahkan Suku Kata &amp; Arti Nama</button>
+    </div>
+    <div id="hasil-nama"></div>
+  </section>
+
+  <!-- TAB 3: HITUNGAN JODOH -->
   <section id="tab-jodoh" class="tab-panel">
     <div class="card card-gold">
       <div class="card-title">&#9829; Pemecah Hitungan Jodoh (4 Kitab)</div>
@@ -310,7 +351,7 @@
     <div id="hasil-jodoh"></div>
   </section>
 
-  <!-- TAB 3: PERUNTUNGAN & PAL SRIGATI -->
+  <!-- TAB 4: PERUNTUNGAN & PAL SRIGATI -->
   <section id="tab-rezeki" class="tab-panel">
     <div class="card card-gold">
       <div class="card-title">&#9733; Hitungan Peruntungan &amp; Pal Srigati</div>
@@ -323,7 +364,7 @@
     <div id="hasil-rezeki"></div>
   </section>
 
-  <!-- TAB 4: HARI NAAS & HARI BAIK -->
+  <!-- TAB 5: HARI NAAS & HARI BAIK -->
   <section id="tab-naas" class="tab-panel">
     <div class="card card-gold">
       <div class="card-title">&#9888; Hari Naas, Pantangan &amp; Cek Hari Baik</div>
@@ -336,7 +377,7 @@
     <div id="hasil-naas"></div>
   </section>
 
-  <!-- TAB 5: KITAB & RUMUS LENGKAP -->
+  <!-- TAB 6: KITAB & RUMUS LENGKAP -->
   <section id="tab-kitab" class="tab-panel">
     <div class="card card-gold">
       <div class="card-title">&#128214; Sumber Kitab &amp; Rumus Baku Primbon</div>
@@ -359,7 +400,37 @@
       </div>
 
       <div class="method-item">
-        <span class="tag tag-warn">2. Betaljemur Adammakna (Jodoh Sisa 8)</span>
+        <span class="tag tag-good">2. Tabel 20 Aksara Hanacaraka (3 Sumber Kitab)</span>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
+          Suku kata berawalan vokal murni (<em>A, I, U, E, O</em>) dihitung memakai aksara <strong>Ha</strong> (ꦲ). Konsonan mati di akhir suku kata berfungsi sebagai <em>sandhangan panyigeg</em>.
+        </p>
+        <table>
+          <tr><th>No</th><th>Aksara</th><th>Latin</th><th>Carakan</th><th>Centhini</th><th>Kolom 5</th></tr>
+          <tr><td>1</td><td>ꦲ</td><td>Ha (A/I/U/E/O)</td><td>1</td><td>10</td><td>1</td></tr>
+          <tr><td>2</td><td>ꦤ</td><td>Na</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td>3</td><td>ꦕ</td><td>Ca</td><td>3</td><td>3</td><td>3</td></tr>
+          <tr><td>4</td><td>ꦫ</td><td>Ra</td><td>4</td><td>8</td><td>4</td></tr>
+          <tr><td>5</td><td>ꦏ</td><td>Ka (Q/Kh)</td><td>5</td><td>8</td><td>5</td></tr>
+          <tr><td>6</td><td>ꦢ</td><td>Da</td><td>6</td><td>4</td><td>1</td></tr>
+          <tr><td>7</td><td>ꦠ</td><td>Ta</td><td>7</td><td>4</td><td>2</td></tr>
+          <tr><td>8</td><td>ꦱ</td><td>Sa (Sy)</td><td>8</td><td>12</td><td>3</td></tr>
+          <tr><td>9</td><td>ꦮ</td><td>Wa</td><td>9</td><td>6</td><td>4</td></tr>
+          <tr><td>10</td><td>ꦭ</td><td>La</td><td>10</td><td>6</td><td>5</td></tr>
+          <tr><td>11</td><td>ꦥ</td><td>Pa (F/V)</td><td>11</td><td>8</td><td>1</td></tr>
+          <tr><td>12</td><td>ꦝ</td><td>Dha</td><td>12</td><td>6</td><td>2</td></tr>
+          <tr><td>13</td><td>ꦗ</td><td>Ja (Z)</td><td>13</td><td>3</td><td>3</td></tr>
+          <tr><td>14</td><td>ꦪ</td><td>Ya</td><td>14</td><td>10</td><td>4</td></tr>
+          <tr><td>15</td><td>ꦚ</td><td>Nya</td><td>15</td><td>6</td><td>5</td></tr>
+          <tr><td>16</td><td>ꦩ</td><td>Ma</td><td>16</td><td>4</td><td>1</td></tr>
+          <tr><td>17</td><td>ꦒ</td><td>Ga (Gh)</td><td>17</td><td>6</td><td>2</td></tr>
+          <tr><td>18</td><td>ꦧ</td><td>Ba</td><td>18</td><td>2</td><td>3</td></tr>
+          <tr><td>19</td><td>ꦛ</td><td>Tha</td><td>19</td><td>6</td><td>4</td></tr>
+          <tr><td>20</td><td>ꦔ</td><td>Nga</td><td>20</td><td>6</td><td>5</td></tr>
+        </table>
+      </div>
+
+      <div class="method-item">
+        <span class="tag tag-warn">3. Betaljemur Adammakna (Jodoh Sisa 8)</span>
         <p style="font-size:0.83rem;">
           <strong>Rumus:</strong> <code>(Neptu Pria + Neptu Wanita) &divide; 8</code>, lalu diambil <strong>angka sisanya</strong> (jika habis dibagi 8 maka sisa = 8):<br>
           &bull; <strong>Sisa 1 (Pegat):</strong> Rawan masalah ekonomi, kekuasaan, atau perselingkuhan.<br>
@@ -374,7 +445,7 @@
       </div>
 
       <div class="method-item">
-        <span class="tag tag-good">3. Primbon Pakuwon &amp; Lukmanakim (Sisa 5 &amp; Sisa 4)</span>
+        <span class="tag tag-good">4. Primbon Pakuwon &amp; Lukmanakim (Sisa 5 &amp; Sisa 4)</span>
         <p style="font-size:0.83rem;">
           &bull; <strong>Siklus 5 (Sri, Lungguh, Gedhong, Lara, Pati):</strong> Total neptu dibagi 5. Jatuh pada <em>Sri</em> (makmur), <em>Lungguh</em> (berpangkat/derajat), atau <em>Gedhong</em> (kaya) dianggap baik. Jika jatuh pada <em>Lara</em> atau <em>Pati</em>, disarankan tebusan/selamatan weton.<br>
           &bull; <strong>Serat Centhini (Naktu Dino Saja &divide; 4):</strong> Khusus menjumlahkan neptu hari lahir saja (tanpa pasaran) lalu dibagi 4: <em>1. Gento, 2. Gembili, 3. Sri, 4. Punggel</em>.
@@ -382,7 +453,7 @@
       </div>
 
       <div class="method-item">
-        <span class="tag tag-bad">4. Rumus Hari Naas &amp; Puasa Apit Weton</span>
+        <span class="tag tag-bad">5. Rumus Hari Naas &amp; Puasa Apit Weton</span>
         <p style="font-size:0.83rem;">
           &bull; <strong>Dino Naas (Geblag):</strong> Dihitung 4 hari setelah hari kelahiran (misal Senin Legi &rarr; Kamis Wage).<br>
           &bull; <strong>Was Gede (Naas Ageng):</strong> Dihitung maju sebanyak jumlah neptu weton dari hari lahir.<br>
@@ -396,9 +467,10 @@
 
 <nav class="bottom-nav">
   <button class="active" onclick="switchTab('weton', this)"><span class="ico">&#9788;</span>Weton</button>
+  <button onclick="switchTab('nama', this)"><span class="ico">&#2949;</span>Nama</button>
   <button onclick="switchTab('jodoh', this)"><span class="ico">&#9829;</span>Jodoh</button>
   <button onclick="switchTab('rezeki', this)"><span class="ico">&#9733;</span>Rezeki</button>
-  <button onclick="switchTab('naas', this)"><span class="ico">&#9888;</span>Hari Naas</button>
+  <button onclick="switchTab('naas', this)"><span class="ico">&#9888;</span>Naas</button>
   <button onclick="switchTab('kitab', this)"><span class="ico">&#128214;</span>Kitab</button>
 </nav>
 
@@ -419,6 +491,34 @@ const PASARAN = [
   { nama: 'Pon',    neptu: 7, kam: 4, arah: 'Barat (Kuning)' },
   { nama: 'Wage',   neptu: 4, kam: 5, arah: 'Utara (Hitam)' },
   { nama: 'Kliwon', neptu: 8, kam: 1, arah: 'Tengah / Pusat (Mancawarna)' }
+];
+
+const HANACARAKA_DATA = {
+  ha:  { no: 1,  jw: 'ꦲ', latin: 'Ha',  carakan: 1,  centhini: 10, kolom: 1 },
+  na:  { no: 2,  jw: 'ꦤ', latin: 'Na',  carakan: 2,  centhini: 2,  kolom: 2 },
+  ca:  { no: 3,  jw: 'ꦕ', latin: 'Ca',  carakan: 3,  centhini: 3,  kolom: 3 },
+  ra:  { no: 4,  jw: 'ꦫ', latin: 'Ra',  carakan: 4,  centhini: 8,  kolom: 4 },
+  ka:  { no: 5,  jw: 'ꦏ', latin: 'Ka',  carakan: 5,  centhini: 8,  kolom: 5 },
+  da:  { no: 6,  jw: 'ꦢ', latin: 'Da',  carakan: 6,  centhini: 4,  kolom: 1 },
+  ta:  { no: 7,  jw: 'ꦠ', latin: 'Ta',  carakan: 7,  centhini: 4,  kolom: 2 },
+  sa:  { no: 8,  jw: 'ꦱ', latin: 'Sa',  carakan: 8,  centhini: 12, kolom: 3 },
+  wa:  { no: 9,  jw: 'ꦮ', latin: 'Wa',  carakan: 9,  centhini: 6,  kolom: 4 },
+  la:  { no: 10, jw: 'ꦭ', latin: 'La',  carakan: 10, centhini: 6,  kolom: 5 },
+  pa:  { no: 11, jw: 'ꦥ', latin: 'Pa',  carakan: 11, centhini: 8,  kolom: 1 },
+  dha: { no: 12, jw: 'ꦝ', latin: 'Dha', carakan: 12, centhini: 6,  kolom: 2 },
+  ja:  { no: 13, jw: 'ꦗ', latin: 'Ja',  carakan: 13, centhini: 3,  kolom: 3 },
+  ya:  { no: 14, jw: 'ꦪ', latin: 'Ya',  carakan: 14, centhini: 10, kolom: 4 },
+  nya: { no: 15, jw: 'ꦚ', latin: 'Nya', carakan: 15, centhini: 6,  kolom: 5 },
+  ma:  { no: 16, jw: 'ꦩ', latin: 'Ma',  carakan: 16, centhini: 4,  kolom: 1 },
+  ga:  { no: 17, jw: 'ꦒ', latin: 'Ga',  carakan: 17, centhini: 6,  kolom: 2 },
+  ba:  { no: 18, jw: 'ꦧ', latin: 'Ba',  carakan: 18, centhini: 2,  kolom: 3 },
+  tha: { no: 19, jw: 'ꦛ', latin: 'Tha', carakan: 19, centhini: 6,  kolom: 4 },
+  nga: { no: 20, jw: 'ꦔ', latin: 'Nga', carakan: 20, centhini: 6,  kolom: 5 }
+};
+
+const CARAKAN_LIST = [
+  'ha','na','ca','ra','ka','da','ta','sa','wa','la',
+  'pa','dha','ja','ya','nya','ma','ga','ba','tha','nga'
 ];
 
 const WUKU_LIST = [
@@ -463,7 +563,6 @@ const RAKAM = [
   { nama: 'Macan Ketawan', desc: 'Disegani banyak orang, rezeki lancar, tetapi batin sering merasa gelisah.' }
 ];
 
-// Matriks Pal Srigati Betaljemur Adammakna (Neptu 7..18 untuk 12 periode usia 6 tahunan)
 const PAL_SRIGATI = {
   7:  [2, 1, 4, 2, 1, 5, 4, 2, 1, 4, 2, 1],
   8:  [1, 2, 1, 4, 5, 2, 1, 4, 5, 2, 1, 4],
@@ -499,7 +598,6 @@ function hitungWeton(dateStr) {
   const neptu = hari.neptu + pasaran.neptu;
   const kamTotal = hari.kam + pasaran.kam;
 
-  // Wuku (Jangkar: 2024-02-25 = days 19778 adalah Minggu awal Wuku Dungulan index 10)
   const sundayDays = days - hariIdx;
   const weeksDiff = Math.floor((sundayDays - 19778) / 7);
   const wukuIdx = (((10 + weeksDiff) % 30) + 30) % 30;
@@ -600,6 +698,241 @@ function prosesWeton() {
   `;
 }
 
+// ==========================================
+// MESIN PEMECAH NAMA HANACARAKA
+// ==========================================
+function mapKonsonanKeAksara(c) {
+  const map = {
+    h: 'ha',
+    n: 'na',
+    c: 'ca',
+    r: 'ra',
+    k: 'ka', q: 'ka', kh: 'ka',
+    d: 'da',
+    t: 'ta',
+    s: 'sa', sy: 'sa', sh: 'sa',
+    w: 'wa',
+    l: 'la',
+    p: 'pa', f: 'pa', v: 'pa',
+    dh: 'dha',
+    j: 'ja', z: 'ja',
+    y: 'ya',
+    ny: 'nya',
+    m: 'ma',
+    g: 'ga', gh: 'ga',
+    b: 'ba',
+    th: 'tha',
+    ng: 'nga'
+  };
+  return map[c] || 'ha';
+}
+
+function pecahHanacaraka(namaLengkap) {
+  const words = namaLengkap.trim().split(/\s+/).filter(Boolean);
+  const hasilSukuKata = [];
+
+  for (const rawWord of words) {
+    const clean = rawWord.toLowerCase().replace(/[^a-z]/g, '');
+    if (!clean) continue;
+
+    // Tokenisasi huruf menjadi unit konsonan (termasuk ng, ny, dh, th, kh, gh, sy) dan vokal
+    const tokens = [];
+    let i = 0;
+    while (i < clean.length) {
+      const two = clean.slice(i, i + 2);
+      if (['ng', 'ny', 'dh', 'th', 'kh', 'gh', 'sy', 'sh'].includes(two)) {
+        tokens.push({ type: 'C', val: two, disp: rawWord.slice(i, i + 2) });
+        i += 2;
+      } else if ('aiueo'.includes(clean[i])) {
+        tokens.push({ type: 'V', val: clean[i], disp: rawWord[i] });
+        i += 1;
+      } else {
+        tokens.push({ type: 'C', val: clean[i], disp: rawWord[i] });
+        i += 1;
+      }
+    }
+
+    // Jika kata tidak mengandung vokal sama sekali (misal singkatan "M"), ambil huruf pertamanya
+    if (!tokens.some(t => t.type === 'V')) {
+      const key = mapKonsonanKeAksara(tokens[0].val);
+      hasilSukuKata.push({
+        suku: rawWord,
+        aksaraKey: key,
+        data: HANACARAKA_DATA[key],
+        catatan: 'Konsonan tunggal'
+      });
+      continue;
+    }
+
+    // Pecah berdasarkan setiap inti vokal (suku kata hidup dalam aksara Jawa)
+    let idx = 0;
+    while (idx < tokens.length) {
+      // Cari vokal berikutnya
+      let vIdx = idx;
+      while (vIdx < tokens.length && tokens[vIdx].type !== 'V') {
+        vIdx++;
+      }
+      if (vIdx >= tokens.length) break;
+
+      const onsetCount = vIdx - idx;
+      let aksaraKey = 'ha';
+      let catatan = 'Vokal murni -> Aksara Ha';
+
+      if (onsetCount === 1) {
+        aksaraKey = mapKonsonanKeAksara(tokens[idx].val);
+        catatan = `Konsonan ${tokens[idx].disp.toUpperCase()} -> ${HANACARAKA_DATA[aksaraKey].latin}`;
+      } else if (onsetCount >= 2) {
+        // Gugus konsonan (misal Pra, Sri, Tri) -> konsonan awal menjadi aksara utama + cakra/pengkal
+        aksaraKey = mapKonsonanKeAksara(tokens[idx].val);
+        catatan = `Gugus ${tokens.slice(idx, vIdx).map(t => t.disp).join('')} -> ${HANACARAKA_DATA[aksaraKey].latin}`;
+      }
+
+      // Tentukan konsonan penutup (coda) jika ada sebelum suku kata berikutnya
+      let endIdx = vIdx + 1;
+      if (endIdx < tokens.length && tokens[endIdx].type === 'C') {
+        if (endIdx + 1 >= tokens.length) {
+          // Konsonan mati di akhir kata (misal -r pada Amir, -n pada Dian)
+          endIdx += 1;
+        } else if (tokens[endIdx + 1].type === 'C') {
+          // Konsonan mati di tengah kata (misal -s pada Na-res-wa-ri, -n pada Su-san-to)
+          endIdx += 1;
+        }
+      }
+
+      const sukuDisp = tokens.slice(idx, endIdx).map(t => t.disp).join('');
+      hasilSukuKata.push({
+        suku: sukuDisp,
+        aksaraKey,
+        data: HANACARAKA_DATA[aksaraKey],
+        catatan
+      });
+
+      idx = endIdx;
+    }
+  }
+
+  return hasilSukuKata;
+}
+
+function prosesHanacaraka() {
+  const nama = document.getElementById('h-nama').value.trim();
+  const tgl = document.getElementById('h-tgl').value;
+  if (!nama) return;
+
+  const list = pecahHanacaraka(nama);
+  if (list.length === 0) return;
+
+  const totalCarakan = list.reduce((s, x) => s + x.data.carakan, 0);
+  const totalCenthini = list.reduce((s, x) => s + x.data.centhini, 0);
+  const totalKolom = list.reduce((s, x) => s + x.data.kolom, 0);
+
+  // Metode 1: Siklus 5 (Sri, Lungguh, Gedhong, Lara, Pati) dari Urutan Carakan (1-20)
+  const sisa5Carakan = totalCarakan % 5 === 0 ? 5 : totalCarakan % 5;
+  const makna5 = {
+    1: { nama: 'SRI', status: 'tag-good', desc: 'Murah sandang pangan, mudah mendapat simpati dan rezeki yang mengalir lancar.' },
+    2: { nama: 'LUNGGUH', status: 'tag-good', desc: 'Memiliki derajat, wibawa kepemimpinan, dan dihormati dalam pergaulan maupun pekerjaan.' },
+    3: { nama: 'GEDHONG', status: 'tag-good', desc: 'Berpotensi meraih kemapanan materi, pandai menyimpan aset, dan hidup berkecukupan.' },
+    4: { nama: 'LARA', status: 'tag-warn', desc: 'Nama memiliki bobot ujian batin/fisik di masa merintis; menguatkan karakter lewat tirakat dan kesabaran.' },
+    5: { nama: 'PATI (Purna)', status: 'tag-bad', desc: 'Hitungan genap/habis (Pati); bermakna sering mengalami titik balik besar atau harus mengalah sebelum menemukan jalan sukses.' }
+  }[sisa5Carakan];
+
+  // Metode 2: Serat Centhini (Sisa bagi 7)
+  const sisa7Centhini = totalCenthini % 7 === 0 ? 7 : totalCenthini % 7;
+  const makna7Centhini = {
+    1: { nama: 'SEGARA ALIT', status: 'tag-good', desc: 'Berhati lapang (pradah), bijaksana, mampu menampung berbagai persoalan hidup.' },
+    2: { nama: 'KIDANG ANCIK-ANCIK', status: 'tag-bad', desc: 'Watak lincah namun mudah gelisah, sensitif, dan perlu mengendalikan rasa iri atau prasangka.' },
+    3: { nama: 'SATRIYA WIBAWA', status: 'tag-good', desc: 'Berwibawa tinggi, murah rezeki, senang pada keutamaan dan sering mendapat keberuntungan.' },
+    4: { nama: 'BUMI KAPETAK', status: 'tag-warn', desc: 'Pekerja keras yang kuat menanggung beban berat, namun jalannya sering terasa terjal.' },
+    5: { nama: 'SATRIYA WIRANG', status: 'tag-bad', desc: 'Sering diuji harga diri atau kesalahpahaman sosial; disarankan banyak berbuat kebajikan dan tirakat.' },
+    6: { nama: 'SUMUR SAPUCUKING GUNUNG', status: 'tag-warn', desc: 'Rezeki dan kedudukan berada di titik tengah (cukupan, stabil, tidak berlebihan).' },
+    7: { nama: 'PURNAMASIDHI', status: 'tag-good', desc: 'Membawa cahaya terang di hati, cerdas, jernih dalam berpikir, dan disegani.' }
+  }[sisa7Centhini];
+
+  // Metode 3: Betaljemur Adammakna Kolom 5 (Sisa bagi 5)
+  const sisa5Kolom = totalKolom % 5 === 0 ? 5 : totalKolom % 5;
+  const makna5Kolom = {
+    1: { nama: 'SRI', status: 'tag-good', desc: 'Membawa keberkahan rezeki dan kelancaran usaha.' },
+    2: { nama: 'LUNGGUH', status: 'tag-good', desc: 'Cocok untuk peran pemimpin, penasihat, atau tokoh masyarakat.' },
+    3: { nama: 'GEDHONG', status: 'tag-good', desc: 'Kuat dalam pengelolaan harta dan kesejahteraan keluarga.' },
+    4: { nama: 'LORO', status: 'tag-warn', desc: 'Perlu menjaga kesehatan dan ketenangan pikiran.' },
+    5: { nama: 'PATI', status: 'tag-bad', desc: 'Sifat nama berat; dianjurkan menyelaraskan dengan nama panggilan sehari-hari yang bernilai Sri/Lungguh/Gedhong.' }
+  }[sisa5Kolom];
+
+  // Keselarasan dengan Weton (jika tanggal lahir diisi)
+  let wetonSyncHtml = '';
+  if (tgl) {
+    const w = hitungWeton(tgl);
+    const idxAksaraWeton = (w.neptu - 1) % 20;
+    const aksaraWeton = HANACARAKA_DATA[CARAKAN_LIST[idxAksaraWeton]];
+    const aksaraAwalNama = list[0].data;
+    const cocokAwal = aksaraAwalNama.latin === aksaraWeton.latin;
+
+    const gabungWetonNama = (w.neptu + totalCarakan) % 5 === 0 ? 5 : (w.neptu + totalCarakan) % 5;
+    const namaGabung5 = ['','SRI (Sangat Selaras - Rezeki)','LUNGGUH (Selaras - Derajat)','GEDHONG (Selaras - Kemakmuran)','LARA (Kurang Selaras - Ujian)','PATI (Berat - Perlu Tebusan Weton)'][gabungWetonNama];
+
+    wetonSyncHtml = `
+      <div class="method-item">
+        <span class="tag ${gabungWetonNama <= 3 ? 'tag-good' : 'tag-warn'}">Keselarasan Nama dengan Weton (${w.weton})</span>
+        <p style="font-size:0.84rem;">
+          &bull; <strong>Aksara Weton Kelahiran:</strong> Neptu ${w.weton} = <strong>${w.neptu}</strong> &rarr; urutan ke-${w.neptu} Hanacaraka adalah <strong>${aksaraWeton.jw} (${aksaraWeton.latin})</strong>. Huruf depan nama Anda adalah <strong>${aksaraAwalNama.jw} (${aksaraAwalNama.latin})</strong> (${cocokAwal ? 'Tepat sejalur dengan aksara weton!' : 'Berbeda aksara awal, selaraskan lewat makna gabungan'}).<br>
+          &bull; <strong>Gabungan Neptu Weton (${w.neptu}) + Neptu Carakan Nama (${totalCarakan}) = ${w.neptu + totalCarakan} &divide; 5:</strong> Jatuh pada <strong>${namaGabung5}</strong>.
+        </p>
+      </div>
+    `;
+  }
+
+  document.getElementById('hasil-nama').innerHTML = `
+    <div class="card">
+      <div class="card-title">&#2949; Hasil Pemecahan Nama: ${nama}</div>
+      <p style="font-size:0.82rem; color:var(--muted);">
+        Dipecah menjadi <strong>${list.length} suku kata aksara nglegena</strong>:
+      </p>
+
+      <div class="aksara-grid">
+        ${list.map(item => `
+          <div class="aksara-pill">
+            <div class="jw">${item.data.jw}</div>
+            <div class="syl">${item.suku} (${item.data.latin})</div>
+            <div class="num">C:${item.data.carakan} | S:${item.data.centhini} | K:${item.data.kolom}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box"><div class="lbl">Neptu Carakan</div><div class="val">${totalCarakan}</div></div>
+        <div class="stat-box"><div class="lbl">Neptu Centhini</div><div class="val">${totalCenthini}</div></div>
+        <div class="stat-box"><div class="lbl">Neptu Kolom 5</div><div class="val">${totalKolom}</div></div>
+      </div>
+
+      <div class="method-item">
+        <span class="tag ${makna5.status}">Metode 1 (Urutan Carakan 1–20 &divide; 5): ${makna5.nama}</span>
+        <p style="font-size:0.84rem;">${makna5.desc}</p>
+        <div class="formula-box">
+          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.carakan})`).join(' + ')} = <strong>${totalCarakan}</strong> &divide; 5 = ${Math.floor(totalCarakan/5)} sisa <strong>${sisa5Carakan} (${makna5.nama})</strong>.
+        </div>
+      </div>
+
+      <div class="method-item">
+        <span class="tag ${makna7Centhini.status}">Metode 2 (Serat Centhini &divide; 7): ${makna7Centhini.nama}</span>
+        <p style="font-size:0.84rem;">${makna7Centhini.desc}</p>
+        <div class="formula-box">
+          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.centhini})`).join(' + ')} = <strong>${totalCenthini}</strong> &divide; 7 = ${Math.floor(totalCenthini/7)} sisa <strong>${sisa7Centhini} (${makna7Centhini.nama})</strong>.
+        </div>
+      </div>
+
+      <div class="method-item">
+        <span class="tag ${makna5Kolom.status}">Metode 3 (Kolom Adammakna 1–5 &divide; 5): ${makna5Kolom.nama}</span>
+        <p style="font-size:0.84rem;">${makna5Kolom.desc}</p>
+        <div class="formula-box">
+          <strong>Cara Hitung:</strong> ${list.map(x => `${x.suku} (${x.data.kolom})`).join(' + ')} = <strong>${totalKolom}</strong> &divide; 5 = ${Math.floor(totalKolom/5)} sisa <strong>${sisa5Kolom} (${makna5Kolom.nama})</strong>.
+        </div>
+      </div>
+
+      ${wetonSyncHtml}
+    </div>
+  `;
+}
+
 function prosesJodoh() {
   const n1 = document.getElementById('j-nama1').value.trim() || 'Pihak 1';
   const n2 = document.getElementById('j-nama2').value.trim() || 'Pihak 2';
@@ -612,7 +945,6 @@ function prosesJodoh() {
   const totalNeptu = w1.neptu + w2.neptu;
   const totalDino = w1.hari.neptu + w2.hari.neptu;
 
-  // 1. Metode Betaljemur Adammakna (Sisa 8)
   const sisa8 = totalNeptu % 8 === 0 ? 8 : totalNeptu % 8;
   const hasil8 = {
     1: { nama: 'PEGAT', status: 'tag-bad', desc: 'Sering menemui masalah ekonomi, perbedaan prinsip, atau godaan pihak ketiga. Perlu kesabaran ekstra dan selamatan.' },
@@ -625,7 +957,6 @@ function prosesJodoh() {
     8: { nama: 'PESTHI', status: 'tag-good', desc: 'Rumah tangga rukun, tenteram, damai, dan langgeng sampai akhir hayat.' }
   }[sisa8];
 
-  // 2. Metode Pakuwon (Sisa 5)
   const sisa5 = totalNeptu % 5 === 0 ? 5 : totalNeptu % 5;
   const hasil5 = {
     1: { nama: 'SRI', status: 'tag-good', desc: 'Murah rezeki, hidup berkecukupan dan harmonis.' },
@@ -635,11 +966,9 @@ function prosesJodoh() {
     5: { nama: 'PATI', status: 'tag-bad', desc: 'Banyak rintangan berat (mati rezekinya/ujian batin); wajib disiasati dengan pemilihan hari akad yang tepat.' }
   }[sisa5];
 
-  // 3. Metode Pancasuda Jodoh (Sisa 7)
   const sisa7 = totalNeptu % 7 === 0 ? 7 : totalNeptu % 7;
   const hasil7 = PANCASUDA[sisa7];
 
-  // 4. Metode Serat Centhini (Naktu Dino Saja / 4)
   const sisa4 = totalDino % 4 === 0 ? 4 : totalDino % 4;
   const hasil4 = {
     1: { nama: 'GENTO', desc: 'Ujian dalam hal keturunan atau cobaan keluarga di awal.' },
@@ -750,17 +1079,14 @@ function prosesNaas() {
 
   const w = hitungWeton(tgl);
 
-  // 1. Dino Naas / Geblag (+3 hari & +3 pasaran dari kelahiran)
   const naasHariIdx = (w.hariIdx + 3) % 7;
   const naasPasaranIdx = (w.pasaranIdx + 3) % 5;
   const dinoNaas = `${HARI[naasHariIdx].nama} ${PASARAN[naasPasaranIdx].nama}`;
 
-  // 2. Was Gede (Maju sejumlah Neptu dari hari lahir)
   const wasHariIdx = (w.hariIdx + w.neptu - 1) % 7;
   const wasPasaranIdx = (w.pasaranIdx + w.neptu - 1) % 5;
   const wasGede = `${HARI[wasHariIdx].nama} ${PASARAN[wasPasaranIdx].nama}`;
 
-  // 3. Naas Pungkuran (+4 hari, +4 pasaran)
   const pungkurHariIdx = (w.hariIdx + 4) % 7;
   const pungkurPasaranIdx = (w.pasaranIdx + 4) % 5;
   const naasPungkur = `${HARI[pungkurHariIdx].nama} ${PASARAN[pungkurPasaranIdx].nama}`;
@@ -846,11 +1172,14 @@ function hapusProfil(i, e) {
 function pakaiProfil(nama, tgl) {
   document.getElementById('w-nama').value = nama;
   document.getElementById('w-tgl').value = tgl;
+  document.getElementById('h-nama').value = nama;
+  document.getElementById('h-tgl').value = tgl;
   document.getElementById('j-nama1').value = nama;
   document.getElementById('j-tgl1').value = tgl;
   document.getElementById('r-tgl').value = tgl;
   document.getElementById('n-tgl').value = tgl;
   prosesWeton();
+  prosesHanacaraka();
 }
 
 function renderProfiles() {
@@ -867,6 +1196,7 @@ function renderProfiles() {
 document.getElementById('n-target').value = new Date().toISOString().split('T')[0];
 renderProfiles();
 prosesWeton();
+prosesHanacaraka();
 prosesJodoh();
 prosesRezeki();
 prosesNaas();
